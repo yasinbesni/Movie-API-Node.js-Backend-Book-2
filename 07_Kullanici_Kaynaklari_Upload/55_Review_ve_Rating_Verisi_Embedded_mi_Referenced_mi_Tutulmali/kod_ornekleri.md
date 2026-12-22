@@ -4,6 +4,8 @@
 
 ## 1. Bir film binlerce yorum alırsa
 
+Bu örnek yalnızca karşılaştırma içindir. Mevcut film modelini değiştirmeyin.
+
 ```js
 const movieSchema = new mongoose.Schema({
   title: String,
@@ -17,7 +19,7 @@ const movieSchema = new mongoose.Schema({
 });
 ```
 
-## 2. Yorumları Neden Ayrı Kayıtlarda Tutuyoruz?
+## 2. Ada ve Deniz’in kayıtları nasıl görünecek?
 
 ```js
 import mongoose from "mongoose";
