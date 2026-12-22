@@ -1,73 +1,28 @@
-# Movie API
+# Movie API başlangıç projesi
 
-Node.js, Express, MongoDB ve Mongoose ile geliştirilen REST API projesi.
-
-## Kullanılan Teknolojiler
-
-- Node.js
-- Express
-- MongoDB / Mongoose
-- Joi
-- CORS
-- Helmet
-- express-rate-limit
-- Pino / pino-http
-- OpenAPI / Swagger UI
+Bu klasörde film ekleme, listeleme, güncelleme ve silme işlemlerini destekleyen bir Express uygulaması bulacaksınız. Uygulama verileri MongoDB’de saklar. Kullanıcı hesaplarını ilerleyen bölümlerde ekleyeceğiz.
 
 ## Kurulum
 
+Node.js 24 kullanın. Terminali bu klasörde, `package.json` dosyasının yanında açın.
+
 ```bash
-npm install
+npm ci
 ```
 
-`.env.example` dosyasını referans alarak kendi `.env` dosyanızı oluşturun.
-
-Gerekli ayarlar:
-
-```env
-MONGODB_URL=...
-PORT=3000
-CORS_ORIGIN=http://localhost:5173
-RATE_LIMIT_WINDOW_MS=60000
-RATE_LIMIT_LIMIT=100
-LOG_LEVEL=info
-```
-
-## Çalıştırma
+`example.env` dosyasını `.env` adıyla kopyalayın (PowerShell: `Copy-Item example.env .env`; Bash/Zsh: `cp example.env .env`). Kendi yerel ya da ayrı deneme MongoDB bağlantınızı `MONGODB_URL` olarak girin. Gerçek bağlantı bilgilerinizi depoya göndermeyin. Yerel erişimde `TRUST_PROXY_HOPS=0` bırakın; diğer ayarları da şablona göre tamamlayın.
 
 ```bash
 npm start
 ```
 
-## Temel Endpoint'ler
+`npm run dev` ile geliştirme sırasında nodemon kullanabilirsiniz. Varsayılan port 3000'dir.
 
-```text
-GET    /movies
-GET    /movies/:movieId
-POST   /movies
-PATCH  /movies/:movieId
-DELETE /movies/:movieId
-```
+## Başlangıcı kontrol edin
 
-Operasyonel ve dokümantasyon endpoint'leri:
+- `GET /health` → 200, `{"status":"ok"}`.
+- `GET /docs` → Movie API dokümantasyonu.
+- `GET /movies` → film listesi ve sayfalama bilgileri.
+- `POST /movies` ile film ekleyin. Dönen film kimliğini `:movieId` yerine yazarak `GET /movies/:movieId` ile filmi görüntüleyin, `PATCH /movies/:movieId` ile güncelleyin veya `DELETE /movies/:movieId` ile silin.
 
-```text
-GET /health
-GET /docs
-```
-
-## API Documentation
-
-Server çalışırken Swagger UI:
-
-```text
-http://localhost:3000/docs
-```
-
-## Postman Tests
-
-67. bölümde oluşturulan Movie API Collection'ını `Local` veya `Production` Environment ile çalıştırabilirsiniz.
-
-## Live URL
-
-Deployment sonrasında canlı URL'nizi buraya ekleyin.
+Örnek istek gövdelerini `http://localhost:3000/docs` adresinde bulabilirsiniz. Bölümlerdeki değişiklikleri aynı çalışma klasörüne uygulayın.

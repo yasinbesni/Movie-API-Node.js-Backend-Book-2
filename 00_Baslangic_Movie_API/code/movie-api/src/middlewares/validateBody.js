@@ -1,17 +1,21 @@
 export const validateBody = (schema) => {
   return (req, res, next) => {
-    const { error, value } = schema.validate(
+    const {
+      error,
+      value,
+    } = schema.validate(
       req.body,
       {
         abortEarly: false,
+        convert: false,
       },
     );
 
-    if (error) {
+    if (error !== undefined) {
       return res.status(400).json({
-        message: "Validation hatası.",
+        message: "Geçersiz Request Body.",
         errors: error.details.map(
-          (item) => item.message,
+          (detail) => detail.message,
         ),
       });
     }

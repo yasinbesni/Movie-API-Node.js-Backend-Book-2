@@ -13,13 +13,13 @@ const router = Router();
 
 router.post(
   "/register",
-  validateBody(registerUserSchema),
+  validateBody(registerUserSchema, { convert: true }),
   registerUser,
 );
 
 router.post(
   "/login",
-  validateBody(loginUserSchema),
+  validateBody(loginUserSchema, { convert: true }),
   loginUser,
 );
 

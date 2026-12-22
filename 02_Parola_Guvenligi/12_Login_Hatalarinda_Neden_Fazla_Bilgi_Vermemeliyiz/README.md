@@ -10,4 +10,4 @@ Bu klasör, **aynı projede yaptığımız 12. adımı** gösterir. Uygulamanın
 
 ## Ortam ayarları
 
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+`code/example.env` bu bölümün çalışma kopyası için örnektir. Mevcut `.env` dosyanız yoksa şablonu `package.json` dosyasının yanına `.env` adıyla kopyalayın; varsa bağlantı bilgilerinizi koruyun. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.

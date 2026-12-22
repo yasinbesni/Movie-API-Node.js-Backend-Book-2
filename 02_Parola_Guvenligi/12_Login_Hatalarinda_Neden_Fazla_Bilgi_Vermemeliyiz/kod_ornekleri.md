@@ -93,7 +93,7 @@ Hesap var, yanlış → parola doğrulaması çalışır
 
 Bu farkın güvenlikte ayrıca değerlendirilmesi gerekir. Her uygulamada tek çözüm aynı değildir; örneğin uygun sistemlerde sabit, geçerli bir örnek hash üzerinde doğrulama yaparak zaman farkını azaltmak değerlendirilebilir. Fakat bu adımı şimdi login kodumuza ekleyip konuyu dağıtmayacağız: Önce güvenilir HTTP davranışını oluşturacağız, ardından test ve güvenlik bölümlerinde riskleri tekrar ele alacağız.
 
-Bir de saldırganın defalarca giriş denemesi problemi var. Tek tip hata mesajı binlerce denemeyi kendi başına durdurmaz. Temel Movie API'de gördüğümüz rate limiting yaklaşımı kimlik doğrulama yollarında da önemlidir; gerçek ortamda hesap bazlı deneme sınırları ve izleme gibi ek önlemler gerekir.
+Bir de saldırganın defalarca giriş denemesi problemi var. Tek tip hata mesajı binlerce denemeyi kendi başına durdurmaz. Başlangıç projesindeki `src/middlewares/rateLimiter.js`, belirli bir süre içinde yapılabilecek istek sayısını sınırlar. Bu yöntem (rate limiting) kimlik doğrulama yollarında da önemlidir. Gerçek ortamda hesap bazlı deneme sınırları ve izleme gibi ek önlemler gerekir.
 
 ## Peki Sunucu Hiçbir Ayrıntıyı Bilmeyecek mi?
 

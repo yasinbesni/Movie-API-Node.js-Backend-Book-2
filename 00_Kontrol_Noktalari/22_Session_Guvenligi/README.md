@@ -4,4 +4,4 @@ Bu klasörde 13. bölümde oluşturulan kullanıcı kaydı ve login sistemi **ko
 
 `package.json` bu kontrol noktasında gereken yeni bağımlılıkları içerir. Öncelikle `.env` içinde `MONGODB_URL` ve güçlü `SESSION_SECRET` yapılandırılmalıdır. `npm install`, ardından `npm start` ile ayrı test veritabanında denenebilir.
 
-**Statik kontrol:** JavaScript sözdizimi ve iç import yolları kontrol edilecek. Canlı MongoDB ile HTTP uçtan uca test **henüz yapılmadı**. HTTPS, reverse proxy ve CSRF güvenliği üretim ortamında ayrıca yapılandırılmalıdır.
+Bu örneği ayrı bir deneme veritabanında çalıştırın. Canlı ortamda HTTPS, varsa ters proxy ayarları ve CSRF koruması gerekir.

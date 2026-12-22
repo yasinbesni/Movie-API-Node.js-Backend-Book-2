@@ -4,7 +4,16 @@
 
 Kitaptaki 17. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
+**Bu bölümde değişen tam dosyalar:**
+
+- `code/src/server.js`
+- `code/src/config/env.js`
+- `code/src/controllers/auth.js`
+- `code/example.env`
+- `code/package.json`
+- `code/package-lock.json`
+
+Bunları önceki çalışma projesindeki karşılıklarına uygulayın; bu klasör tek başına tam proje değildir.
 
 Bu klasör, **aynı projede yaptığımız 17. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
 

@@ -2,7 +2,7 @@
 
 **Kitaptaki kaynak:** `08_Test_Guvenlik_Production/64_Test_Veritaban─▒_Neden_Production_Veritabanindan_Ayri_Olmalidir.md`
 
-**Başlangıç:** Birinci kitabın 70. bölüm Movie API projesi (`00_Baslangic_Movie_API/code/movie-api/`). 01. bölümden itibaren her değişiklik **aynı çalışma projesine** uygulanır. Her bölüm yeni bir proje oluşturmaz.
+**Başlangıç projesi** `00_Baslangic_Movie_API/code/movie-api/` klasöründedir. 64. bölümde testleri çalıştırırken 63. bölüme kadar geliştirdiğiniz çalışma kopyasını kullanın.
 
 **Bu bölümde tek başına tam dosya olarak yayımlanmış bir değişiklik bulunmuyor.** Öğretim amaçlı örnekler ve mevcut dosyaya eklenecek parçalar `kod_ornekleri.md` içindedir.
 

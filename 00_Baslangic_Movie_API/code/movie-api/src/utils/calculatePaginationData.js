@@ -1,8 +1,4 @@
-export const calculatePaginationData = (
-  totalItems,
-  limit,
-  page,
-) => {
+export const calculatePaginationData = (totalItems, limit, page) => {
   const totalPages = Math.ceil(totalItems / limit);
 
   const hasNext = page < totalPages;

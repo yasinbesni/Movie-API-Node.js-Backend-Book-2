@@ -7,4 +7,4 @@
 - `GET /users/me/movies` yalnız giriş yapan kullanıcının eklediği kayıtları listeler.
 - `GET /admin/access-check` role tabanlı erişim kontrolünü gösterir.
 
-**Önemli:** Birinci kitaptan gelen film kayıtlarında `owner` alanı yoktur. Bu kayıtlar otomatik olarak bir kullanıcıya ait yapılmadı. Önceki listeleme yolları korunurken, owner gerektiren değişiklikler eski kayıtlara erişimi sınırlar. Bu sürüm henüz bağımsız MongoDB entegrasyon testlerinden geçirilmedi; kod sözdizimi ve yerel import bağlantıları kontrol edildi.
+**Önemli:** Sahiplik özelliği eklenmeden önce oluşturduğunuz film kayıtlarında `owner` alanı bulunmayabilir. Bu filmler katalogda listelenebilir. Güncelleme ve silme işlemleri için kaydın `owner` değeri oturum açan kullanıcının kimliğiyle eşleşmelidir.

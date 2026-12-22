@@ -8,7 +8,7 @@ Bu paket kitapla birlikte kullanılır. 01–70 numaralı bölüm klasörleri ö
 
 ## Tam projeyi çalıştırma
 
-70. bölümün `code/movie-api/` klasörü birleştirilmiş final uygulamasıdır. Terminali burada açın. Node.js 22.12 veya üzeri gerekir; doğrulama Node.js 24 ile yapıldı.
+70. bölümün `code/movie-api/` klasörü birleştirilmiş final uygulamasıdır. Terminali burada açın. Örnekleri çalıştırmak için Node.js 24 kullanın.
 
 ```bash
 npm ci --ignore-scripts
@@ -22,17 +22,15 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 npm start
 ```
 
-`example.env` istenen ana örnek dosyadır. `.env.example` aynı içeriğin önceki kullanım biçimiyle uyumlu kopyasıdır. İkisini birden yüklemeyin; yalnız birini `.env` adıyla kopyalayın. Örnek dosyalar gerçek şifre içermez. Bir bölümde yalnız değişen dosyalar varsa o bölümün `example.env` dosyasını çalışma projenizin `package.json` dosyasının yanında kullanın.
+`example.env` örnek ortam ayarlarını içerir. `.env.example` aynı içeriğin önceki kullanım biçimiyle uyumlu kopyasıdır. İkisini birden yüklemeyin; yalnız birini `.env` adıyla kopyalayın. Örnek dosyalar gerçek şifre içermez. Bir bölümde yalnız değişen dosyalar varsa o bölümün `example.env` dosyasını çalışma projenizin `package.json` dosyasının yanında kullanın.
 
 ## Kontrol
 
 Depo kökünde `node tools/dogrula.mjs`, bölüm sayısını, JavaScript sözdizimini, tam projelerin importlarını ve örnek ortam ayarlarını denetler. Final proje klasöründe `npm test`, otomatik olarak ayrı ve geçici MongoDB replica set oluşturur; sizin MongoDB adresinizi kullanmaz. İlk testte MongoDB test ikilisi indirilir; internet erişimi gerekir. Bu test bağımlılıklarını canlı ortama yüklemek için kullanmayın; canlı kurulumda `npm ci --ignore-scripts --omit=dev` kullanılır.
 
-Test kapsamı ve dış hizmet sınırları için `UYUMLULUK_RAPORU.md` dosyasına bakın.
-
 ## Başlangıç ve kontrol sürümleri
 
-`00_Baslangic_Movie_API/code/movie-api/`, **Node.js ile Backend Geliştirme: Temelden Gerçek Bir API’ye (1. Kitap)** finaliyle aynı başlangıç kodudur. Kullanıcı özellikleri bu başlangıçta hazır değildir.
+İlk bölüm için `00_Baslangic_Movie_API/code/movie-api/` klasörünü kullanın. Film kataloğu hazırdır. Kullanıcı kaydı ve oturum açma özelliklerini ilerleyen bölümlerde ekleyeceksiniz.
 
 `00_Kontrol_Noktalari/` içindeki 13, 22, 35 ve 43 sürümleri yalnız o aşamaya kadar işlenen konuları içerir. Sonraki bölümlerin güvenlik özellikleri için 70. bölüm finalini kullanın. Her tam projenin kendi `package.json`, `package-lock.json` ve `example.env` dosyası vardır.
 

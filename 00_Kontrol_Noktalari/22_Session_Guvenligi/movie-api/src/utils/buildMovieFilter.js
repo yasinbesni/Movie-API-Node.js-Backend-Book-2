@@ -67,9 +67,7 @@ export const buildMovieFilter = (query) => {
   }
 
   if (query.minVoteAverage !== undefined) {
-    const minVoteAverage = parseFilterNumber(
-      query.minVoteAverage,
-    );
+    const minVoteAverage = parseFilterNumber(query.minVoteAverage);
 
     if (
       minVoteAverage === null ||

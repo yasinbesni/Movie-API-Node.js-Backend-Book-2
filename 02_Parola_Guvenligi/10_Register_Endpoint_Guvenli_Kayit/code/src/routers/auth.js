@@ -8,7 +8,7 @@ const router = Router();
 
 router.post(
   "/register",
-  validateBody(registerUserSchema),
+  validateBody(registerUserSchema, { convert: true }),
   registerUser,
 );
 

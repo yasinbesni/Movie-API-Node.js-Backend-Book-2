@@ -1,10 +1,8 @@
 import mongoose from "mongoose";
-
 import "./director.js";
 
 import {
   HIGH_RATING_THRESHOLD,
-  MOVIE_LIST_SORT,
 } from "../../constants/movie.js";
 
 const movieSchema = new mongoose.Schema(
@@ -44,35 +42,6 @@ const movieSchema = new mongoose.Schema(
   },
 );
 
-movieSchema.index(
-  {
-    title: 1,
-    releaseYear: 1,
-  },
-  {
-    unique: true,
-  },
-);
-
-movieSchema.methods.isHighRated = function (
-  minVoteAverage = HIGH_RATING_THRESHOLD,
-) {
-  if (typeof this.voteAverage !== "number") {
-    return false;
-  }
-
-  return this.voteAverage >= minVoteAverage;
-};
-
-movieSchema.statics.countHighRated = function (
-  minVoteAverage = HIGH_RATING_THRESHOLD,
-) {
-  return this.countDocuments({
-    voteAverage: {
-      $gte: minVoteAverage,
-    },
-  });
-};
 
 movieSchema.query.forMovieList = function () {
   return this
@@ -82,8 +51,13 @@ movieSchema.query.forMovieList = function () {
       voteAverage: 1,
       director: 1,
     })
-    .sort(MOVIE_LIST_SORT);
+    .sort({
+      voteAverage: -1,
+      releaseYear: -1,
+      _id: 1,
+    });
 };
+
 
 movieSchema.pre(
   "findOneAndUpdate",
@@ -93,6 +67,25 @@ movieSchema.pre(
     });
   },
 );
+
+movieSchema.methods.isHighRated = function () {
+  if (typeof this.voteAverage !== "number") {
+    return false;
+  }
+
+  return (
+    this.voteAverage >=
+    HIGH_RATING_THRESHOLD
+  );
+};
+
+movieSchema.statics.countHighRated = function () {
+  return this.countDocuments({
+    voteAverage: {
+      $gte: HIGH_RATING_THRESHOLD,
+    },
+  });
+};
 
 export const Movie =
   mongoose.models.Movie ||

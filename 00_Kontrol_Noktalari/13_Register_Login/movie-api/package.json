@@ -1,13 +1,11 @@
 {
   "name": "movie-api",
   "version": "1.0.0",
-  "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
     "argon2": "0.45.2",
@@ -22,7 +20,10 @@
     "pino-http": "11.0.0",
     "swagger-ui-express": "5.0.1"
   },
+  "devDependencies": {
+    "nodemon": "3.1.14"
+  },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24.0.0 <25.0.0"
   }
 }

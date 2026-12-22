@@ -1,21 +1,18 @@
+import swaggerUi from "swagger-ui-express";
+import { openApiDocument } from "./docs/openapi.js";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import swaggerUi from "swagger-ui-express";
 
 import { env } from "./config/env.js";
-import {
-  openApiDocument,
-} from "./docs/openapi.js";
-import { errorHandler }
-  from "./middlewares/errorHandler.js";
-import { apiRateLimiter }
-  from "./middlewares/rateLimiter.js";
-import { requestLogger }
-  from "./middlewares/requestLogger.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import { apiRateLimiter } from "./middlewares/rateLimiter.js";
+import { requestLogger } from "./middlewares/requestLogger.js";
 import moviesRouter from "./routers/movies.js";
 
 export const app = express();
+
+app.set("trust proxy", env.trustProxyHops);
 
 app.use(requestLogger);
 app.use(helmet());
@@ -24,6 +21,18 @@ app.use(
   cors({
     origin: env.corsOrigin,
   }),
+);
+
+app.use(
+  "/docs",
+  helmet.contentSecurityPolicy({
+    directives: {
+      "upgrade-insecure-requests":
+        app.get("env") === "development" ? null : [],
+    },
+  }),
+  swaggerUi.serve,
+  swaggerUi.setup(openApiDocument),
 );
 
 app.get("/health", (req, res) => {
@@ -35,16 +44,12 @@ app.get("/health", (req, res) => {
 app.use(apiRateLimiter);
 app.use(express.json());
 
-app.use(
-  "/docs",
-  swaggerUi.serve,
-  swaggerUi.setup(openApiDocument),
-);
-
-app.get("/", (req, res) => {
-  res.send("Merhaba Express!");
-});
-
 app.use("/movies", moviesRouter);
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstenen kaynak bulunamadı.",
+  });
+});
 
 app.use(errorHandler);

@@ -1,25 +1,15 @@
 # Bölüm 10 — Kitaptaki örnekler
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kod ve istek örnekleri kitaptaki sıradadır. Tam dosyalar için bu bölümün README dosyasına bakın; örnek istekleri kaynak dosyalarına kopyalamayın.
 
-## Örnek 1
-
-# POST /auth/register: İlk Kullanıcı Hesabını Güvenli Biçimde Oluşturalım
-
-## Ada Yeniden “Kayıt Ol” Düğmesine Basıyor
-
-Altıncı bölümde Ada'nın gönderdiği bilgileri denetledik. Parolanın neden düz metin saklanamayacağını gördük; ardından Argon2id ile hash üreten modülü hazırladık. Şimdi Ada'nın aynı formu gönderdiğini düşünelim.
-
-Bu kez uygulamamız kayıt işlemini tamamlayabilecek:
+## 1. Ada Yeniden “Kayıt Ol” Düğmesine Basıyor
 
 ```http
 POST /auth/register
 Content-Type: application/json
 ```
 
-## Örnek 2
-
-
+## 2. Ada Yeniden “Kayıt Ol” Düğmesine Basıyor
 
 ```json
 {
@@ -29,17 +19,7 @@ Content-Type: application/json
 }
 ```
 
-## Örnek 3
-
-Başarılı işlem sonunda Ada'nın hesabı oluşacak. Fakat HTTP Response'ta ne gerçek parolası ne de parola hash'i bulunacak.
-
----
-
-## Var Olan Movie API'yi Genişletiyoruz
-
-Kayıt işlemini Movie API’nin mevcut katmanlarına yerleştireceğiz: `Router` isteği doğru yola yönlendirir, `Controller` HTTP yanıtını hazırlar, `Service` kayıt işlemini yürütür, `Model` ise veritabanındaki kullanıcı kaydıyla çalışır. Böylece yeni bir yapı kurmadan mevcut projeyi genişletiriz.
-
-Aynı düzeni kullanıcı kaydı için kullanacağız:
+## 3. Var Olan Movie API'yi Genişletiyoruz
 
 ```text
 POST /auth/register
@@ -55,23 +35,13 @@ User Model + hashPassword()
 MongoDB
 ```
 
-## Örnek 4
-
-Parçaların sorumluluğu net olursa, daha sonra login ve parola sıfırlama eklendiğinde aynı kodu birbirine karıştırmayız.
-
----
-
-## Önce Service: Kayıt İşlemini Gerçekleştirelim
-
-Yeni dosyamız:
+## 4. Önce Service: Kayıt İşlemini Gerçekleştirelim
 
 ```text
 src/services/auth.js
 ```
 
-## Örnek 5
-
-
+## 5. Önce Service: Kayıt İşlemini Gerçekleştirelim
 
 ```js
 import { User } from "../db/models/user.js";
@@ -98,27 +68,13 @@ export const registerUser = async ({ name, email, password }) => {
 };
 ```
 
-## Örnek 6
-
-Burada üç karar var. Önce e-postanın kullanılıp kullanılmadığına bakıyoruz; Ada'ya hesabın zaten bulunduğunu erken söyleyebiliriz. Fakat bu kontrol tek başına yeterli değil: İki kayıt isteği aynı anda gelirse ikisi de “boş” sonucu görebilir. **Son güvenceyi**, 4. bölümde oluşturduğumuz benzersiz e-posta indeksi sağlar. Ardından gerçek parolayı **saklamadan önce** hash'liyoruz; veritabanına ham parola hiç göndermiyoruz. Son olarak `User.create()` çağrısına yalnızca izin verilen alanları aktarıyoruz; böylece istemcinin gönderdiği `role` gibi beklenmeyen alanlar kayıt kararına karışmıyor.
-
-Daha önceki Joi sözleşmemiz `email` değerini küçük harfli ve boşlukları temizlenmiş biçime dönüştürdüğü için Service'e gelen e-posta da aynı biçimde oluyor.
-
-Bu ayrımı Postman'de aynı e-postayla iki kez kayıt yaparak görebiliriz: Önceden kayıt varsa Service'teki kontrol `409` döndürür; iki kayıt aynı anda yarışırsa veritabanının `11000` hatasını merkezi hata yöneticimiz yine `409` olarak karşılar. **İkisinde de ikinci hesap oluşmaması için benzersiz indeksin gerçekten kurulmuş olması gerekir.**
-
----
-
-## Controller: Dışarıya Hangi Bilgiyi Göstereceğiz?
-
-Yeni dosya:
+## 6. Controller: Dışarıya Hangi Bilgiyi Göstereceğiz?
 
 ```text
 src/controllers/auth.js
 ```
 
-## Örnek 7
-
-
+## 7. Controller: Dışarıya Hangi Bilgiyi Göstereceğiz?
 
 ```js
 import * as authService from "../services/auth.js";
@@ -138,27 +94,13 @@ export const registerUser = async (req, res) => {
 };
 ```
 
-## Örnek 8
-
-`User.create()` sonucunda dönen Mongoose belgesinde `passwordHash` bulunabilir. Modelde `select: false` kullanmış olmamız, **yeni oluşturulmuş bir belgeyi olduğu gibi Response'a göndermeyi güvenli kılmaz**.
-
-Bu yüzden sadece göndermek istediğimiz alanları seçiyoruz. Ada'nın profilini oluşturduk; fakat kendisine parola hash'ini göstermemiz gerekmiyor.
-
-`201 Created`, yeni bir kaynak oluşturulduğunu ifade eder.
-
----
-
-## Router: Yeni Yolu Bağlayalım
-
-Yeni dosyamız:
+## 8. Router: Yeni Yolu Bağlayalım
 
 ```text
 src/routers/auth.js
 ```
 
-## Örnek 9
-
-
+## 9. Router: Yeni Yolu Bağlayalım
 
 ```js
 import { Router } from "express";
@@ -171,79 +113,89 @@ const router = Router();
 
 router.post(
   "/register",
-  validateBody(registerUserSchema),
+  validateBody(registerUserSchema, { convert: true }),
   registerUser,
 );
 
 export default router;
 ```
 
-## Örnek 10
-
-Joi doğrulamasını Controller'dan **önce** çalıştırıyoruz. Eksik, geçersiz veya izin verilmeyen alanlar bu aşamada `400` yanıtıyla geri dönecek; kayıt işlemi başlamayacak.
-
-Movie API’nin mevcut `src/server.js` dosyasına da Router’ı bağlayalım. Mevcut import'ların yanına:
+## 10. Router: Yeni Yolu Bağlayalım
 
 ```js
 import authRouter from "./routers/auth.js";
 ```
 
-## Örnek 11
-
-`app.use("/movies", moviesRouter);` satırının yakınına, **`app.use(errorHandler)` satırından önce** şu satırı ekleyin:
+## 11. Router: Yeni Yolu Bağlayalım
 
 ```js
 app.use("/auth", authRouter);
 ```
 
-## Örnek 12
-
-Böylece `POST /auth/register` yolu açılır. `express.json()` ve diğer mevcut middleware'lerimiz çalışmayı sürdürür. Mevcut `/movies` endpoint'lerinin davranışını değiştirmedik.
-
----
-
-## Kayıt Hatalarını Doğru HTTP Yanıtına Dönüştürelim
-
-Mevcut `src/middlewares/errorHandler.js` dosyamız MongoDB’nin `11000` kodunu `409` olarak ele alıyor; ancak Service içinde oluşturduğumuz `error.status = 409` değerini **henüz okumuyor**. Bu durumda aynı e-postayı ikinci kez giren Ada için beklediğimiz `409` yerine `500` dönebilir.
-
-Çözüm, mevcut hata yöneticisini baştan yazmak değil. `src/middlewares/errorHandler.js` içindeki MongoDB `11000` ve Mongoose `ValidationError` kontrollerinden **sonra**, en sondaki genel `500` yanıtından **önce** şu koşulu ekleyin:
+## 12. Kayıt Hatalarını Doğru HTTP Yanıtına Dönüştürelim
 
 ```js
-if (
-  Number.isInteger(error.status) &&
-  error.status >= 400 &&
-  error.status < 500
-) {
-  return res.status(error.status).json({
-    message: error.message,
+export const errorHandler = (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      message: "İstek gövdesi geçerli JSON olmalıdır.",
+    });
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      message: "İstek gövdesi izin verilen boyutu aşıyor.",
+    });
+  }
+
+  if (error.code === 11000) {
+    return res.status(409).json({
+      message: "Bu kayıt zaten mevcut.",
+    });
+  }
+
+  if (error.name === "ValidationError") {
+    const errors = Object.values(error.errors).map((item) => {
+      if (item.name === "CastError") {
+        return `${item.path} alanı için gönderilen değer uygun türde değil.`;
+      }
+
+      return item.message;
+    });
+
+    return res.status(400).json({
+      message: "Gönderilen bilgiler geçersiz.",
+      errors,
+    });
+  }
+
+  if (Number.isInteger(error.status) && error.status >= 400 && error.status < 500) {
+    return res.status(error.status).json({ message: error.message });
+  }
+
+  req.log?.error(
+    { err: error },
+    "Request işlenirken beklenmeyen hata oluştu.",
+  );
+
+  return res.status(500).json({
+    message: "Sunucuda beklenmeyen bir hata oluştu.",
   });
-}
+};
 ```
 
-## Örnek 13
-
-401` gibi bilinçli hata yanıtları üreteceğiz.
-
-**Express 5 ile asenkron hataları iletme biçimimiz kolaylaştı.** Express 4’te, `async` bir Controller içindeki hatanın merkezi hata yöneticisine ulaşması için genellikle `try/catch` ile `next(error)` çağırır veya bu işi yapan ayrı bir yardımcı kullanırdık. **Express 5, Controller’ın döndürdüğü Promise hata nedeniyle reddedildiğinde bu aktarımı kendisi yapıyor.**
-
-Ada, daha önce kayıtlı olan e-posta adresiyle yeniden hesap açmak istediğinde Service, `error.status = 409` değerini belirleyip `throw error` çalıştırıyor. Controller bu Service fonksiyonunu `await` ile beklediği için hata Controller’ın `async` işleminin de başarısız tamamlanmasına yol açıyor. **Express 5 hatayı otomatik olarak merkezi `errorHandler` middleware’ine iletiyor; orada eklediğimiz kontrol de Ada’ya `409 Conflict` yanıtını gönderiyor.**
-
-Bu nedenle **yalnızca hatayı iletmek amacıyla** Controller’a ayrıca `try/catch` eklememize gerek yok. Bir hatayı özel olarak karşılamak veya farklı bir hataya dönüştürmek istediğimizde ise `try/catch` hâlâ kullanılabilir.
-
----
-
-## Ada'nın İlk Başarılı Kaydı
-
-Movie API'yi yerel test veritabanıyla başlatın. Postman'den istek gönderin:
+## 13. Ada'nın İlk Başarılı Kaydı
 
 ```http
 POST http://localhost:3000/auth/register
 Content-Type: application/json
 ```
 
-## Örnek 14
-
-
+## 14. Ada'nın İlk Başarılı Kaydı
 
 ```json
 {
@@ -253,9 +205,7 @@ Content-Type: application/json
 }
 ```
 
-## Örnek 15
-
-Sunucuyu kendi `PORT` ayarınıza göre başlattıysanız URL'deki portu ona göre kullanın. Beklenen yanıtın biçimi:
+## 15. Ada'nın İlk Başarılı Kaydı
 
 ```json
 {
@@ -269,21 +219,7 @@ Sunucuyu kendi `PORT` ayarınıza göre başlattıysanız URL'deki portu ona gö
 }
 ```
 
-## Örnek 16
-
-Status: `201 Created`.
-
-Şimdi ikinci bir istek gönderin; bu kez aynı e-postayı kullanın. Beklenen yanıt `409 Conflict` olacaktır. Ardından isteğe `"role": "admin"` eklemeyi deneyin: Joi sözleşmesinin bu alanı reddetmesi ve `400` dönmesi gerekir.
-
-Son olarak test veritabanındaki Ada kaydına bakın. `passwordHash` değeri `$argon2id$...` ile başlayan bir formatta olmalı; **gönderdiğiniz gerçek parola veritabanında bulunmamalı**. HTTP yanıtı da `password` veya `passwordHash` içermemeli.
-
-Bu denemeler için gerçek kullanıcı verileriyle çalışan bir veritabanı kullanmayın.
-
----
-
-## Hesap Açıldı. Peki Ada Giriş Yapmış Sayılır mı?
-
-Şimdilik hayır. Ada için bir kullanıcı kaydı oluşturduk; ama sonraki isteğin onun hesabından geldiğini kanıtlayan bir oturum veya token henüz üretmedik.
+## 16. Hesap Açıldı. Peki Ada Giriş Yapmış Sayılır mı?
 
 ```text
 Kayıt isteği → User hesabı oluşturuldu

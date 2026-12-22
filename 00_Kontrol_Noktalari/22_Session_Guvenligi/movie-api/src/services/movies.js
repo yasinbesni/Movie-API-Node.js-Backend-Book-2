@@ -3,32 +3,12 @@ import { Movie } from "../db/models/movie.js";
 import {
   calculatePaginationData,
 } from "../utils/calculatePaginationData.js";
-import {
-  buildMovieFilter,
-} from "../utils/buildMovieFilter.js";
-import {
-  parsePaginationParams,
-} from "../utils/parsePaginationParams.js";
 
-export const getMoviesService = async (query) => {
-  const {
-    page,
-    limit,
-  } = parsePaginationParams(query);
-
-  const {
-    filter,
-    error,
-  } = buildMovieFilter(query);
-
-  if (error !== null) {
-    return {
-      error,
-      movies: null,
-      meta: null,
-    };
-  }
-
+export const getMoviesService = async ({
+  filter,
+  page,
+  limit,
+}) => {
   const skip = (page - 1) * limit;
 
   const countQuery =
@@ -47,8 +27,11 @@ export const getMoviesService = async (query) => {
     .limit(limit)
     .lean();
 
-  const totalItems = await countQuery.exec();
-  const movies = await moviesQuery.exec();
+  const totalItems =
+    await countQuery.exec();
+
+  const movies =
+    await moviesQuery.exec();
 
   const {
     totalPages,
@@ -61,16 +44,11 @@ export const getMoviesService = async (query) => {
   );
 
   return {
-    error: null,
     movies,
-    meta: {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-      hasNext,
-      hasPrevious,
-    },
+    totalItems,
+    totalPages,
+    hasNext,
+    hasPrevious,
   };
 };
 
@@ -88,35 +66,4 @@ export const getMovieByIdService = async (
       },
     })
     .exec();
-};
-
-export const createMovieService = async (
-  payload,
-) => {
-  const movie = new Movie(payload);
-
-  await movie.save();
-
-  return movie;
-};
-
-export const updateMovieByIdService = async (
-  movieId,
-  payload,
-) => {
-  return Movie.findByIdAndUpdate(
-    movieId,
-    {
-      $set: payload,
-    },
-    {
-      returnDocument: "after",
-    },
-  ).exec();
-};
-
-export const deleteMovieByIdService = async (
-  movieId,
-) => {
-  return Movie.findByIdAndDelete(movieId).exec();
 };

@@ -1,7 +1,7 @@
-# Başlangıç — Birinci kitabın final Movie API projesi
+# Movie API başlangıç projesi
 
-Bu klasör, **Node.js ile Backend Geliştirme: Temelden Gerçek Bir API'ye** kitabının 70. bölümündeki Movie API kaynak projesinin kopyasıdır. Başlangıçta `User` modeli, hesap oluşturma doğrulaması veya kimlik doğrulama sistemi **yoktur**. Bunları ikinci kitabın ilgili bölümlerinde oluşturacağız.
+`code/movie-api/` klasöründe film ekleme, listeleme, güncelleme ve silme işlemlerini destekleyen bir Express uygulaması bulacaksınız. Uygulama verileri MongoDB’de saklar. Kullanıcı hesaplarını ilerleyen bölümlerde ekleyeceğiz.
 
-Çalışırken buradaki `code/movie-api` klasörünü ayrı bir çalışma klasörüne kopyalayın; `package.json` bu klasörün içindedir. Projede bir kez `npm install` çalıştırın. `.env.example` dosyasını temel alan özel `.env` dosyanızı oluşturun. `MONGODB_URL` için canlı değil, yerel veya ayrı bir deneme veritabanı kullanın.
+Bu klasörü ayrı bir çalışma klasörüne kopyalayın. `package.json` dosyasının yanında Node.js 24 ile `npm ci` çalıştırın. `example.env` dosyasından kendi `.env` dosyanızı hazırlayın, ayrı bir deneme veritabanı kullanın ve `npm start` ile başlatın. Ayrıntılar: [başlangıç projesinin README dosyası](code/movie-api/README.md).
 
-Bu başlangıç sürümü, birinci kitabın orijinal kaynak koduyla birebir aynı tutulmuştur. Bölüm klasörlerindeki `code/` dosyaları yeni projenin tamamını tekrar etmez; yalnızca ilgili bölümdeki **tam, bağımsız dosya örneklerini** gösterir. Kısmi ekleme ve değiştirme adımları `kod_ornekleri.md` içinde kalır ve kitaptaki sırayla mevcut çalışma dosyasına uygulanır.
+Bölüm klasörlerindeki `code/` dosyaları, değişen ya da yeni eklenen dosyaları gösterir; ayrı uygulamalar değildir. Kısmi adımları kitaptaki sırayla tek çalışma kopyanıza uygulayın.

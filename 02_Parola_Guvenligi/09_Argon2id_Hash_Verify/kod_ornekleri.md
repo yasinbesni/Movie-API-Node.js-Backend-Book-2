@@ -1,48 +1,22 @@
 # Bölüm 9 — Kitaptaki örnekler
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kod ve istek örnekleri kitaptaki sıradadır. Tam dosyalar için bu bölümün README dosyasına bakın; örnek istekleri kaynak dosyalarına kopyalamayın.
 
-## Örnek 1
-
-# Argon2id ile Parola Nasıl Saklanır ve Doğrulanır?
-
-## Eksik Parça Artık Belli
-
-Ada'nın adını ve e-posta adresini kaydedebileceğimiz bir `User` modelimiz var. Kayıt isteğinde hangi alanları kabul edeceğimizi de Joi ile belirledik. Ancak `User` modelindeki `passwordHash` alanı hâlâ boş: Ona yazacağımız güvenli değeri üreten kodu henüz yazmadık.
-
-Önce parolayı güvenli biçimde saklamamızı sağlayacak yardımcı fonksiyonları yazalım. Bunları 10. bölümde `POST /auth/register` isteğine bağlayınca Ada’nın hesabı güvenli bir parola hash’iyle oluşturulacak.
-
----
-
-## Argon2 Paketini Ekleyelim
-
-5. ve 6. bölümlerde kullanıcı modelini ve kayıt doğrulamasını eklediğimiz **aynı Movie API çalışma kopyasında** devam ediyoruz. `package.json` dosyasının bulunduğu klasörde terminal açalım. Parolayı güvenli biçimde işlemek için yeni bir pakete ihtiyacımız var:
+## 1. Argon2 Paketini Ekleyelim
 
 ```bash
-npm install argon2
+npm install --save-exact argon2@0.45.2
 ```
 
-## Örnek 2
+`@0.45.2` kurulacak sürümü seçer. `--save-exact` (kısaca `-E`) bu sürümü `package.json` içindeki `dependencies` bölümüne `"argon2": "0.45.2"` olarak kaydeder.
 
-Bu komut `argon2` paketini, üzerinde çalıştığımız Movie API'nin bağımlılıklarına ekler.
-
-Kurulumda hata alırsanız kitabın sonundaki **[Sorun Giderme Rehberi — SG-05](../09_Ekler/01_Sorun_Giderme_Rehberi.md#sg-05)** başlığına bakabilirsiniz.
-
----
-
-## Parolayla Çalışan Kodun Tek Bir Yeri Olsun
-
-Kayıt sırasında paroladan **Argon2id hash değeri** üreteceğiz. Giriş sırasında ise gönderilen parolayı saklanan bu değere karşı doğrulayacağız. Ada parolasını daha sonra değiştirse de aynı iki işlemi kullanacağız.
-
-Bu iki düşük seviyeli işi `Controller` veya `User` modelinin içine dağıtmak yerine tek dosyada toplayalım:
+## 2. Parolayla Çalışan Kodun Tek Bir Yeri Olsun
 
 ```text
 src/utils/password.js
 ```
 
-## Örnek 3
-
-Şimdi dosyanın tamamını yazabiliriz:
+## 3. Parolayla Çalışan Kodun Tek Bir Yeri Olsun
 
 ```js
 import argon2 from "argon2";
@@ -63,27 +37,7 @@ export const verifyPassword = async (passwordHash, password) => {
 };
 ```
 
-## Örnek 4
-
-z yere yavaşlatmak değil; **parola tahminini saldırgan için pahalı, gerçek kullanıcı için kabul edilebilir** hâle getirmektir.
-
-`HASH_OPTIONS` yalnızca **yeni bir hash üretirken** `argon2.hash()` fonksiyonuna veriliyor. Üretilen hash metni algoritmayı, kullanılan parametreleri ve salt'ı da içerdiği için `argon2.verify()` doğrulama sırasında bunları saklanan hash'ten okuyabilir. Dolayısıyla `verifyPassword()` içinde seçenekleri ikinci kez yazmıyoruz.
-
----
-
-## İki Fonksiyon, İki Farklı İş
-
-`hashPassword(password)` ham paroladan saklanacak değeri üretir. Ada kayıt olurken kullanacağız.
-
-`verifyPassword(passwordHash, password)` ise Ada’nın girişte gönderdiği parolanın kayıtlı hash ile uyuşup uyuşmadığını `true` veya `false` olarak bildirir. 11. bölümde giriş kararını bu fonksiyonla oluşturacak, 13. bölümde de çalışan `POST /auth/login` yoluna bağlayacağız. Önce küçük bir denemeyle iki fonksiyonun davranışını görelim.
-
-Parametre sırası önemlidir: `argon2.verify()` önce **saklanan hash'i**, sonra **gönderilen parolayı** alır.
-
----
-
-## Aynı Parolayı İki Kez Hash'leyelim
-
-Henüz `User.create()` çağırmadan işlemi deneyebiliriz. `src/scripts/tryPasswords.js` adında geçici bir dosya oluşturun:
+## 4. Aynı Parolayı İki Kez Hash'leyelim
 
 ```js
 import {
@@ -104,17 +58,13 @@ console.log(
 );
 ```
 
-## Örnek 5
-
-Çalıştırın:
+## 5. Aynı Parolayı İki Kez Hash'leyelim
 
 ```bash
 node src/scripts/tryPasswords.js
 ```
 
-## Örnek 6
-
-Beklenen sonuç:
+## 6. Aynı Parolayı İki Kez Hash'leyelim
 
 ```text
 Hash'ler eşit mi? false
