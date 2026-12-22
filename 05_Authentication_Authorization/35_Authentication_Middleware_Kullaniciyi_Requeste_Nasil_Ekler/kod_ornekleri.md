@@ -74,6 +74,24 @@ export default router;
 import usersRouter from "./routers/users.js";
 ```
 
+`src/server.js` dosyasında `app.use("/auth", authRouter);` satırını bulun. Hemen altına `app.use("/users", usersRouter);` satırını ekleyin. **Yalnızca bu satır yeni.** Dosyanın son kısmı aşağıdaki gibi görünmeli.
+
 ```js
+app.use("/movies", moviesRouter);
+app.use("/auth", authRouter);
 app.use("/users", usersRouter);
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstenen kaynak bulunamadı.",
+  });
+});
+
+app.use(errorHandler);
 ```
+
+**Neden `usersRouter` satırını doğrudan `app.use(errorHandler);` satırının üstüne eklemiyoruz?**
+
+Ada’nın tarayıcısı `GET /users/me` isteğini gönderdiğinde Express, ara katmanları dosyadaki sırayla çalıştırır. `usersRouter` satırını `res.status(404)` içeren bloğun altına koyarsak bu blok önce çalışır ve “İstenen kaynak bulunamadı.” yanıtını gönderir. İstek `usersRouter`’a hiç ulaşmaz.
+
+En sondaki `errorHandler` ise `next(error)` ile iletilen hataları işler. Örneğin `authenticate` geçerli bir erişim belirteci bulamazsa hatayı `errorHandler`’a iletir ve Ada `401` yanıtı alır.

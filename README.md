@@ -26,7 +26,7 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 npm start
 ```
 
-`example.env` örnek ortam ayarlarını içerir. `.env.example` aynı içeriğin önceki kullanım biçimiyle uyumlu kopyasıdır. İkisini birden yüklemeyin; yalnız birini `.env` adıyla kopyalayın. Örnek dosyalar gerçek şifre içermez. Bölüm değiştirirken mevcut `.env` dosyanızı koruyun. Örnekteki yeni alanları kendi ayarlarınızla tamamlayın.
+İlk kurulumda `example.env` dosyasını `.env` adıyla kopyalayın. Bölüm değiştirirken mevcut `.env` dosyanızı koruyun. Örnekteki yeni alanları kendi ayarlarınızla tamamlayın.
 
 ## Kontrol
 
