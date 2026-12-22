@@ -61,10 +61,17 @@ export const Review = mongoose.models.Review || mongoose.model("Review", reviewS
 
 ## 3. Puan ve yorumu kim gönderiyor?
 
-```http
-POST /movies/{movieId}/reviews
-Content-Type: application/json
+Postman’de yöntem olarak **POST** seçin. *Interstellar* kaydının `_id` değerinin `65f1a2b3c4d5e6f789012345` olduğunu varsayalım. Movie API yerel olarak 3000 numaralı portta çalışıyorsa adres şöyle görünür.
 
+```text
+http://localhost:3000/movies/65f1a2b3c4d5e6f789012345/reviews
+```
+
+Deneme sırasında örnekteki kimliği kendi kataloğunuzdaki filmin `_id` değeriyle değiştirin. Bölüm sonundaki tabloda bu değerin yerini `{movieId}` ile göstereceğiz.
+
+**Body → raw → JSON** seçeneğini açın. Postman bu seçimle `Content-Type` başlığını `application/json` olarak ayarlar. Gövdeye yalnızca aşağıdaki JSON’u yazın.
+
+```json
 {
   "rating": 9,
   "text": "Görsel anlatımı çok güçlüydü."
