@@ -1,3 +1,5 @@
+import { AUDIT_EVENTS } from "../constants/auditEvents.js";
+import { writeAuditEvent } from "../services/audit.js";
 import * as authService from "../services/auth.js";
 import { toPublicUser } from "../utils/toPublicUser.js";
 import { isProduction, sessionCookieName } from "../utils/sessionCookie.js";
@@ -34,23 +36,6 @@ export const loginUser = async (req, res, next) => {
         data: toPublicUser(user),
       });
     });
-  });
-};
-
-export const logoutUser = (req, res, next) => {
-  req.session.destroy((error) => {
-    if (error) {
-      return next(error);
-    }
-
-    res.clearCookie(sessionCookieName, {
-      path: "/",
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: "lax",
-    });
-
-    return res.status(204).send();
   });
 };
 
@@ -96,12 +81,15 @@ export const sendVerificationController = async (req, res) => {
   res.status(202).json({ message: "Doğrulama isteği alındı." });
 };
 
-export const logoutAll = async (req, res, next) => {
- await authService.logout(req.cookies?.refreshToken);
- clearAuthCookies(res);
- req.session.destroy(error => {
-  if (error) return next(error);
-  res.clearCookie(sessionCookieName, { path: "/", httpOnly: true, secure: isProduction, sameSite: "lax" });
+export const logoutAll = async (req, res) => {
+  await authService.logout(req.cookies?.refreshToken);
+  await new Promise((resolve, reject) => {
+    req.session.destroy(error => error ? reject(error) : resolve());
+  });
+  clearAuthCookies(res);
+  res.clearCookie(sessionCookieName, {
+    path: "/", httpOnly: true, secure: isProduction, sameSite: "lax",
+  });
+  await writeAuditEvent({ action: AUDIT_EVENTS.LOGOUT, outcome: "success" });
   res.status(204).send();
- });
 };

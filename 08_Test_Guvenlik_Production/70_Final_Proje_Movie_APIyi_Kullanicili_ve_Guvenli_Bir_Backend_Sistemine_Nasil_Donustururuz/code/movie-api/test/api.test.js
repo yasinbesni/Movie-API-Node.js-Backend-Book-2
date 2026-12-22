@@ -222,12 +222,28 @@ test("Session giriş yolu çalışır; hesap kapatma session/JWT/refresh haklar�
  assert.equal(await Movie.countDocuments(),1);assert.equal(await WatchlistItem.countDocuments(),1);
 });
 test("Logout refresh kaydını iptal eder ve çerezleri temizler", async () => {
+ const user = await User.findOne({ email: "deniz@example.com" });
+ const active = await RefreshToken.findOne({
+   userId: user._id, usedAt: null, revokedAt: null,
+ });
+ assert.ok(active);
  assert.equal((await mutate(deniz,denizCsrf,"post","/auth/logout",{})).status,204);
+ const closed = await RefreshToken.findById(active._id);
+ assert.ok(closed.revokedAt instanceof Date);
  assert.equal((await deniz.get("/users/me")).status,401);
  assert.equal((await mutate(deniz,denizCsrf,"post","/auth/refresh",{})).status,401);
 });
-test("Audit gerçek kayıt içerir; ham parola ve token saklamaz", async () => {
+test("Denetim olayları kaydedilir ve parola alanları bulunmaz", async () => {
  const events=await AuditEvent.find().lean();assert.ok(events.length>0);
+ const names = new Set(events.map(event => event.action));
+ for (const name of ["LOGIN_SUCCESS", "LOGIN_FAILURE", "LOGOUT", "ACCOUNT_DISABLED"]) {
+   assert.ok(names.has(name), name);
+ }
+ for (const event of events) {
+   for (const key of ["password", "passwordHash", "token", "refreshToken"]) {
+     assert.equal(Object.hasOwn(event, key), false);
+   }
+ }
  assert.ok(!JSON.stringify(events).includes(password));assert.ok(!JSON.stringify(events).includes("passwordHash"));
 });
 

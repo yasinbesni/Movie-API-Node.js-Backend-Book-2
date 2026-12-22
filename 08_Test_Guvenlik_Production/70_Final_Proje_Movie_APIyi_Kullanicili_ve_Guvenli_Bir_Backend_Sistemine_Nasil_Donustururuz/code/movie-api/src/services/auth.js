@@ -1,3 +1,5 @@
+import { AUDIT_EVENTS } from "../constants/auditEvents.js";
+import { writeAuditEvent } from "./audit.js";
 import { User } from "../db/models/user.js";
 import { RefreshToken } from "../db/models/refreshToken.js";
 import { createAccessToken, createRefreshToken, hashToken } from "../utils/token.js";
@@ -31,7 +33,7 @@ export const loginUser = async ({ email, password }) => {
     .select("+passwordHash");
 
   if (!user) {
-    await writeAuditEvent({ action: "LOGIN_FAILURE", outcome: "rejected" });
+    await writeAuditEvent({ action: AUDIT_EVENTS.LOGIN_FAILURE, outcome: "rejected" });
     throw invalidCredentials();
   }
 
@@ -41,11 +43,11 @@ export const loginUser = async ({ email, password }) => {
   );
 
   if (!isPasswordValid || !user.isActive) {
-    await writeAuditEvent({ action: "LOGIN_FAILURE", outcome: "rejected" });
+    await writeAuditEvent({ action: AUDIT_EVENTS.LOGIN_FAILURE, outcome: "rejected" });
     throw invalidCredentials();
   }
 
-  await writeAuditEvent({ action: "LOGIN_SUCCESS", actorId: user._id, outcome: "success" });
+  await writeAuditEvent({ action: AUDIT_EVENTS.LOGIN_SUCCESS, actorId: user._id, outcome: "success" });
   return user;
 };
 
@@ -73,8 +75,6 @@ export const revokeTokenFamily = async (familyId) => {
   );
 };
 
-// Öğretim kontrol noktası: işlem adımları yalnız temel MongoDB
-// atomicity sağlar. İleri üretim gereksinimleri ayrı değerlendirilir.
 export const rotateRefreshToken = async (rawToken) => {
  const tokenHash = hashToken(rawToken);
  const result = await mongoose.connection.transaction(async (session) => {
@@ -93,7 +93,7 @@ export const rotateRefreshToken = async (rawToken) => {
   await RefreshToken.create([{ userId: user._id, familyId: previous.familyId, tokenHash: hashToken(refreshToken), expiresAt: new Date(Date.now()+7*24*60*60*1000) }], { session });
   return { user, refreshToken, accessToken: createAccessToken(user) };
  });
- if (!result) { await writeAuditEvent({ action: "REFRESH_REJECTED", outcome: "rejected" }); throwUnauthorized(); }
+ if (!result) { await writeAuditEvent({ action: AUDIT_EVENTS.REFRESH_REJECTED, outcome: "rejected" }); throwUnauthorized(); }
  return result;
 };
 
@@ -178,8 +178,10 @@ export const requestEmailVerification = async (user) => {
 };
 
 export const logout = async (rawToken) => {
- await writeAuditEvent({ action: "LOGOUT", outcome: "success" });
- if (rawToken) await RefreshToken.updateOne({ tokenHash: hashToken(rawToken), revokedAt: null }, { $set: { revokedAt: new Date() } });
+ if (rawToken) {
+   await RefreshToken.updateOne(
+     { tokenHash: hashToken(rawToken), revokedAt: null },
+     { $set: { revokedAt: new Date() } },
+   );
+ }
 };
-
-import { writeAuditEvent } from "./audit.js";

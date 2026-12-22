@@ -1,13 +1,18 @@
-# 70. Bölüm — Final Proje: Movie API'yi Kullanıcılı ve Güvenli Bir Backend Sistemine Nasıl Dönüştürürüz?
+# 70. bölüm — Son Proje: Movie API’yi Kullanıcılı ve Güvenli Bir Sisteme Nasıl Dönüştürürüz?
 
-**Kitaptaki bölüm:** `08_Test_Guvenlik_Production/70_Final_Proje_Movie_APIyi_Kullanicili_ve_Guvenli_Bir_Backend_Sistemine_Nasil_Donustururuz.md`
+Bütünleşik proje code/movie-api klasöründedir. Kurulum ve deneme komutları için bu klasördeki README.md dosyasını açın.
 
-Kitaptaki 70. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Dosyalar
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 70. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/movie-api/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/movie-api/README.md`
+- `code/movie-api/package.json`
+- `code/movie-api/package-lock.json`
+- `code/movie-api/example.env`
+- `code/movie-api/src/index.js`
+- `code/movie-api/src/server.js`
+- `code/movie-api/test/api.test.js`
+- `code/movie-api/test/password.test.js`
+- `code/movie-api/test/health.test.js`
+- `code/movie-api/test/auth.test.js`
+- `code/movie-api/test/profiles.test.js`
+- `code/movie-api/test/helpers/testApp.js`

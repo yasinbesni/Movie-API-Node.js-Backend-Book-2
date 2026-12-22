@@ -18,3 +18,16 @@ test("hashlenen parola doğrulanabilir", async () => {
 
   assert.equal(result, true);
 });
+
+test("yanlış parola doğrulanmaz", async () => {
+  const hash = await hashPassword(
+    "dogru-parola-123",
+  );
+
+  const result = await verifyPassword(
+    hash,
+    "yanlis-parola-123",
+  );
+
+  assert.equal(result, false);
+});

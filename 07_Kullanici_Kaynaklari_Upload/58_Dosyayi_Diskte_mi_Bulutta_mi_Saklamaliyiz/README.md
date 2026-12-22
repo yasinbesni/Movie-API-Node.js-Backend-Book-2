@@ -1,13 +1,24 @@
-# 58. Bölüm — Dosyayı Diskte mi Bulutta mı Saklamalıyız?
+# 58. bölüm — Dosyayı Diskte mi Bulutta mı Saklamalıyız?
 
-**Kitaptaki bölüm:** `07_Kullanici_Kaynaklari_Upload/58_Dosyayi_Diskte_mi_Bulutta_mi_Saklamaliyiz.md`
+57. bölümdeki geçici controller bu adımda değişir. Kurulum ve ortam ayarları için kitapta verilen sırayı izleyin. Karşılaştırma projesi `00_Kontrol_Noktalari/58_Yorumlar_ve_Dosyalar/movie-api` klasöründedir. Mevcut .env dosyanızı koruyun.
 
-Kitaptaki 58. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Dosyalar
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 58. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/.gitignore`
+- `code/package-lock.json`
+- `code/package.json`
+- `code/src/config/env.js`
+- `code/src/controllers/support.js`
+- `code/src/controllers/users.js`
+- `code/src/db/models/user.js`
+- `code/src/middlewares/errorHandler.js`
+- `code/src/middlewares/uploadSupportAttachment.js`
+- `code/src/routers/support.js`
+- `code/src/server.js`
+- `code/src/services/cloudinary.js`
+- `code/src/services/email.js`
+- `code/src/services/files.js`
+- `code/src/services/prepareSupportAttachment.js`
+- `code/src/services/scanSupportAttachment.js`
+- `code/src/services/support.js`
+- `code/src/utils/toPublicUser.js`

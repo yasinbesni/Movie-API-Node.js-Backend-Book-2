@@ -7,7 +7,7 @@ const userSchema = new mongoose.Schema(
     deactivatedAt: { type: Date, default: null },
     authVersion: { type: Number, default: 0 },
     bio: { type: String, trim: true, maxlength: 300, default: "" },
-    avatarUrl: { type: String, default: "" },
+    avatarUrl: { type: String, default: null },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     name: {
       type: String,

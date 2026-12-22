@@ -7,5 +7,11 @@ import { postReview, ratingStats, validateMovieId } from "../controllers/reviews
 const router = Router({ mergeParams: true });
 router.use(validateMovieId);
 router.get("/stats", ratingStats);
-router.post("/", authenticate, requireVerifiedEmail, validateBody(createReviewSchema), postReview);
+router.post(
+  "/",
+  authenticate,
+  requireVerifiedEmail,
+  validateBody(createReviewSchema),
+  postReview,
+);
 export default router;

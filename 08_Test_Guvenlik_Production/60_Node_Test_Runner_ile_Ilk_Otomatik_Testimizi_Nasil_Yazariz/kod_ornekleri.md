@@ -1,30 +1,14 @@
-# Bölüm 60 — Kitaptaki örnekler
+# 60. bölüm — Örnekler
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Dosyayı 58. bölüm projesinde test klasörüne ekleyin. Aynı dosya finalde hazırdır. Komut `node --test test/password.test.js`.
 
-## Örnek 1
-
- yeniden sınamak istediğimizi belirledik. Önce bütün HTTP akışını kurmak yerine küçük ve izole bir davranışla başlayacağız: doğru parola kabul ediliyor, yanlış parola reddediliyor mu? **`node:test` denemeleri çalıştıracak; `assert` ile yazdığımız beklentiler ise sonucun doğru olup olmadığını söyleyecek.** Bu küçük kontrol daha kapsamlı testlerin temelini oluşturacak.
-
-## Test Runner Artık Node.js'in İçinde
-
-Diyelim ki parola doğrulama kodunu değiştirdik. Ada'nın doğru parolası kabul edilmeli, yanlış parola reddedilmeli. Bu iki davranışı her seferinde elle sınamak yerine bir test dosyası çalıştırabiliriz.
-
-Bunun için ayrıca bir test kütüphanesi kurmamız gerekmiyor. Node.js'in kendi test çalıştırıcısı olan `node:test` ile başlayacağız. **Neden önce küçük bir yardımcı fonksiyonu test ediyoruz?** Çünkü `hashPassword()` doğru çalışmıyorsa HTTP endpoint'inin verdiği hatayla uğraşmadan, sorunun parola işleminin kendisinde olduğunu hemen görürüz. Böylece testin nasıl sonuç bildirdiğini de daha az hareketli parçayla öğreniriz. Önce tek bir fonksiyonu sınayalım; 61. bölümde gerçek HTTP isteklerine geçtiğimizde testin nasıl çalıştığını zaten biliyor olacağız.
-
----
-
-## İlk Test Dosyası
-
-Dosya:
+## 1. İlk Test Dosyası
 
 ```text
 test/password.test.js
 ```
 
-## Örnek 2
-
-
+## 2. İlk Test Dosyası
 
 ```js
 import test from "node:test";
@@ -49,11 +33,7 @@ test("hashlenen parola doğrulanabilir", async () => {
 });
 ```
 
-## Örnek 3
-
-Yanlış parola testi:
-
-Bu ikinci testi aynı `test/password.test.js` dosyasına, ilk testin altına ekleyin; tek bir örnek için ikinci bir test dosyası oluşturmanıza gerek yok.
+## 3. İlk Test Dosyası
 
 ```js
 test("yanlış parola doğrulanmaz", async () => {
@@ -70,102 +50,62 @@ test("yanlış parola doğrulanmaz", async () => {
 });
 ```
 
-## Örnek 4
-
----
-
-Test dosyasındaki `test(...)` ifadesi **hangi davranışı sınadığımızı** adlandırır; `assert` ise sonucun beklediğimiz gibi olup olmadığını kontrol eder. Örneğin Ada'nın parolası doğruysa doğrulama sonucu `true` olmalı, yanlışsa `false` olmalı. `assert` başarısız olduğunda test çalıştırıcısı hangi kontrolün bekleneni karşılamadığını gösterir.
-
-Bu ilk testte API'ye HTTP isteği göndermiyoruz. **Sınadığımız parça parola yardımcı fonksiyonu.** Yani test başarılı olsa bile `/auth/login` yolunun, çerezin ve MongoDB bağlantısının doğru çalıştığını henüz söyleyemeyiz. Bunları 61–62. bölümlerde birlikte sınayacağız.
-
-## Testleri Çalıştırmak
-
-`package.json`:
+## 4. Testleri Çalıştırmak
 
 ```json
 {
   "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
     "test": "node --test"
   }
 }
 ```
 
-## Örnek 5
-
-Terminal:
+## 5. Testleri Çalıştırmak
 
 ```bash
 npm test
 ```
 
-## Örnek 6
-
-Node.js, test dosyalarını belirli dosya adı kalıplarına göre bulur. Biz dosyalarımızda şu uzantıyı kullanacağız:
+## 6. Testleri Çalıştırmak
 
 ```text
 *.test.js
 ```
 
-## Örnek 7
-
----
-
-## `assert` Ne Yapıyor?
-
-`assert` yalnız bir değere bakmaz; **beklediğimiz sonuçla gerçekleşen sonucu karşılaştırır**. Örneğin yanlış parola doğrulamasında `false` bekliyorsak ama fonksiyon `true` döndürüyorsa test başarısız olmalı. Böylece “kod hata vermedi” ile “kod doğru davranıyor” arasındaki farkı görürüz.
-
-Burada görevler ayrıdır: `node:test` testleri bulur ve çalıştırır; `node:assert/strict` ise karşılaştırma başarısızsa testin hata vermesini sağlar. **Testin çalışmasıyla kontrolün başarılı olması aynı şey değildir.**
-
-Örneğin:
+## 7. `assert` Ne Yapıyor?
 
 ```js
 assert.equal(result, true);
 ```
 
-## Örnek 8
-
-`result` değeri `true` değilse test başarısız olur.
-
-Başka assertion örnekleri:
+## 8. `assert` Ne Yapıyor?
 
 ```js
 assert.equal(actual, expected);
 assert.deepEqual(actualObject, expectedObject);
 assert.ok(value);
-assert.rejects(asyncFn);
+await assert.rejects(asyncFn);
 ```
 
-## Örnek 9
-
----
-
-## `describe` ve `it`
-
-Node test runner daha okunabilir gruplama için:
+## 9. İki testi bir başlıkta toplamak istersek
 
 ```js
 import { describe, it } from "node:test";
-
 import assert from "node:assert/strict";
+import { hashPassword, verifyPassword } from "../src/utils/password.js";
 
-describe("password utils", () => {
+describe("Parola doğrulama", () => {
   it("doğru parolayı kabul eder", async () => {
-    // ...
+    const password = "yerel-test-parolasi";
+    const hash = await hashPassword(password);
+    assert.equal(await verifyPassword(hash, password), true);
   });
 });
 ```
 
-## Örnek 10
-
-şeklinde de kullanılabilir.
-
-Tek bir davranışı sınamak için `test()` yeterli. Birbiriyle ilişkili testleri bir arada görmek istediğimizde `describe()` ve `it()` ile gruplar oluşturabiliriz.
-
----
-
-## Testten Önce Hazırlık, Testten Sonra Temizlik
-
-Database testlerinde:
+## 10. Testten Önce Hazırlık, Testten Sonra Temizlik
 
 ```js
 before()
@@ -174,11 +114,7 @@ beforeEach()
 afterEach()
 ```
 
-## Örnek 11
-
-hook'larına ihtiyacımız olacak.
-
-Örneğin:
+## 11. Testten Önce Hazırlık, Testten Sonra Temizlik
 
 ```js
 import {
@@ -188,19 +124,7 @@ import {
 } from "node:test";
 ```
 
-## Örnek 12
-
-Bunlarla test başlamadan önce veritabanı bağlantısını açabilir, gereken deneme kayıtlarını hazırlayabilir ve test bittikten sonra bağlantıyı kapatabiliriz. **Hazırlık (setup)** ile **temizlik (teardown)** böyle iki farklı görevi yerine getirir. Bu işlemler yalnız ayrılmış test veritabanında çalışmalıdır.
-
----
-
-## Tek Bir Fonksiyonun Testi Neyi Kanıtlar?
-
-`node:test`, yazdığımız denemeleri çalıştıran araçtır; `assert`, çıkan sonucu beklediğimiz değerle karşılaştırır. Ada'nın parolasıyla yaptığımız testte `hashPassword()` ve `verifyPassword()` fonksiyonlarını doğrudan çağırıyoruz. Böylece **parola yardımcı kodunun** doğru çalıştığını öğreniyoruz; ancak henüz `POST /auth/login` isteğinin Router, Joi kontrolü, Controller ve Service katmanlarından geçerek doğru yanıt verdiğini kanıtlamıyoruz.
-
-İki test türüne ihtiyaç duymamızın nedeni bu kapsam farkıdır. Küçük test, sorunun tek bir fonksiyonda olup olmadığını hızlı gösterir. HTTP testi ise parçaların birlikte davranışını kontrol eder.
-
-Bu küçük test şu HTTP akışını tek başına sınamaz:
+## 12. Tek Bir Fonksiyonun Testi Neyi Kanıtlar?
 
 ```text
 POST /auth/login

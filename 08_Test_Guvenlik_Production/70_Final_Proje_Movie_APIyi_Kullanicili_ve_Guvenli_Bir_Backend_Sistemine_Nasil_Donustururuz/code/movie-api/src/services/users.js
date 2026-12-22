@@ -1,3 +1,5 @@
+import { AUDIT_EVENTS } from "../constants/auditEvents.js";
+import { writeAuditEvent } from "./audit.js";
 import mongoose from "mongoose";
 import { User } from "../db/models/user.js";
 import { AccountToken } from "../db/models/accountToken.js";
@@ -177,7 +179,5 @@ export const disableAccount = async (userId) => {
       { session },
     );
   });
-  await writeAuditEvent({ action: "ACCOUNT_DISABLED", actorId: userId, targetId: userId, outcome: "success" });
+  await writeAuditEvent({ action: AUDIT_EVENTS.ACCOUNT_DISABLED, actorId: userId, targetId: userId, outcome: "success" });
 };
-
-import { writeAuditEvent } from "./audit.js";

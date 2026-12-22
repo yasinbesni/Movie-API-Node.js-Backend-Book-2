@@ -1,13 +1,7 @@
-# 63. Bölüm — Protected Route ve Authorization Testleri Nasıl Yazılır?
+# 63. bölüm — Korumalı Yolları ve Yetki Kontrollerini Nasıl Test Ederiz?
 
-**Kitaptaki bölüm:** `08_Test_Guvenlik_Production/63_Protected_Route_ve_Authorization_Testleri_Nasil_Yazilir.md`
+İki bağımsız istemci aynı test veritabanını kullanır. Komut `node --test test/profiles.test.js`.
 
-Kitaptaki 63. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Dosyalar
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 63. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/test/profiles.test.js`

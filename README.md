@@ -10,6 +10,10 @@ Bu paket kitapla birlikte kullanılır. 01–70 numaralı bölüm klasörleri ö
 
 22. bölümdeki uygulamayla devam edin. 26. bölümde JWT paketini, 30. bölümde çerez okuyucusunu kurun. Her bölümün `README.md` dosyası hangi dosyaların değiştiğini gösterir. 35. bölümün sonunda [oturum ve JWT örneğiyle](00_Kontrol_Noktalari/35_Session_ve_JWT/movie-api/README.md) karşılaştırın. CSRF ve transaction adımları daha sonraki bölümlere aittir.
 
+## Yükleme örneklerinden testlere geçiş
+
+55–60. bölümlerde 54. bölümden ilerleyebilir veya 58. bölüm sonundaki projeyi karşılaştırma için açabilirsiniz. 61–70. bölümlerde 70. bölümün `code/movie-api` klasöründeki bütünleşik projeyi ayrı bir kopyada kullanın. Bu sürümde CSRF ve kimlik denetimlerinin sırası değişir. 61. bölümdeki karşılaştırma tablosu iki sürümün farklarını gösterir.
+
 ## Tam projeyi çalıştırma
 
 70. bölümün `code/movie-api/` klasörü birleştirilmiş final uygulamasıdır. Terminali burada açın. Örnekleri çalıştırmak için Node.js 24 kullanın.
@@ -36,7 +40,7 @@ Depo kökünde `node tools/dogrula.mjs`, bölüm sayısını, JavaScript sözdiz
 
 İlk bölüm için `00_Baslangic_Movie_API/code/movie-api/` klasörünü kullanın. Film kataloğu hazırdır. Kullanıcı kaydı ve oturum açma özelliklerini ilerleyen bölümlerde ekleyeceksiniz.
 
-`00_Kontrol_Noktalari/` içindeki 13, 22, 35, 43, 46, 51 ve 54 sürümleri yalnız o aşamaya kadar işlenen konuları içerir. Sonraki bölümlerin güvenlik özellikleri için 70. bölüm finalini kullanın. Her tam projenin kendi `package.json`, `package-lock.json` ve `example.env` dosyası vardır.
+`00_Kontrol_Noktalari/` içindeki 13, 22, 35, 43, 46, 51, 54 ve 58 sürümleri yalnız o aşamaya kadar işlenen konuları içerir. Sonraki bölümlerin güvenlik özellikleri için 70. bölüm finalini kullanın. Her tam projenin kendi `package.json`, `package-lock.json` ve `example.env` dosyası vardır.
 
 Final uygulamada önce `GET /auth/csrf` çağrısıyla çerez ve `csrfToken` alın. Veri değiştiren isteklerde aynı istemcinin çerezleriyle birlikte `X-CSRF-Token` başlığı gönderilir. Tarayıcıda `credentials: "include"` kullanın. Oturum girişi `/auth/login`, JWT girişi `/auth/jwt/login` yolundadır.
 

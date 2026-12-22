@@ -1,11 +1,21 @@
-# 2. Kitap — Birleştirilmiş Movie API
+# Movie API — Final projesi
 
-Bu klasör 01–70 bölümlerindeki parçaları aynı Express uygulamasında birleştirir. Kitaptaki bazı şemalara ve tasarım örneklerine çalıştırma için gereken import, export, Controller ve Router bağlantıları eklenmiştir. Kısmi bölüm örnekleri öğrenme sırasını korur.
+Node.js 24 ile bu klasörde `npm ci` çalıştırın. Otomatik testler için kendi veritabanınızı veya SMTP hesabınızı ayarlamanız gerekmez. İlk çalıştırmada MongoDB ikilisinin indirilmesi gerekebilir.
 
-`npm ci --ignore-scripts` → `cp example.env .env` → sırları ve hizmet adreslerini düzenleyin → `npm start`. PowerShell: `Copy-Item example.env .env`. Test: `npm test`.
+| Komut | Kapsam |
+| --- | --- |
+| `node --test test/password.test.js` | 60. bölüm |
+| `node --test test/health.test.js` | 61. bölüm |
+| `node --test test/auth.test.js` | 62. bölüm |
+| `node --test test/profiles.test.js` | 63. bölüm |
+| `npm test` | Yukarıdaki testler ve bütünleşik senaryolar |
 
-Önce `GET /auth/csrf` ile `csrfToken` alın; tüm POST/PATCH/DELETE isteklerinde çerezleri ve `X-CSRF-Token` başlığını birlikte gönderin. Postman’de cookie jar açık olmalıdır. `GET /movies` ortak katalogdur; `GET /users/me/movies` yalnız giriş yapan kişinin oluşturduğu filmleri gösterir. Filmleri değiştirme ve silme sorgusunda owner filtrelenir.
+`test/api.test.js` adımları ortak veriyi sırayla kullanır. Bu dosyayı bütün olarak çalıştırın. Testler geçici MongoDB replica set kullanır. SMTP ve tarama servisleri yerel olarak taklit edilir. Cloudinary ve gerçek e-posta teslimi ayrı sınanmalıdır.
 
-`DELETE /users/me` hesabı devre dışı bırakır; diğer kayıtları otomatik silmez. Parola sıfırlama, e-posta değişikliği ve hesap kapatma eski yetkileri `authVersion` ve refresh iptaliyle geçersiz kılar.
+## Uygulamayı başlatma
 
-SMTP ve ClamAV yerel test çiftleriyle sınanır. Gerçek sağlayıcıya teslim, gerçek antivirüs motoru ve Cloudinary hesabına yükleme otomatik yerel testlerin kapsamı dışındadır. Yerel avatar güncellemesinde eski dosyalar otomatik silinmez; disk temizliği politikanızı ayrıca belirleyin.
+Yeni çalışma klasöründe `example.env` dosyasını `.env` adıyla kopyalayın. Ayrı gizli değerler üretin. Transaction destekleyen test veritabanını, uygulama adreslerini ve kullanacağınız hizmetleri yapılandırın. `npm start` ile başlatın. `GET /health` yanıtını kontrol edin.
+
+Postman’de önce `GET /auth/csrf` isteğini gönderin. Çerezleri koruyun ve yanıttaki `csrfToken` değerini veri değiştiren isteklerde `X-CSRF-Token` başlığında gönderin. Her istemci kendi değerini kullanır. 70. bölümde yollar ve beklenen yanıtlar listelenmiştir.
+
+`DELETE /users/me` hesabı erişime kapatır. Yalnız ayrı bir deneme hesabı kullanın. Canlıya geçişten önce 69. bölümdeki kontrolleri kendi ortamınızda uygulayın.

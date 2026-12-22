@@ -1,13 +1,8 @@
-# 61. Bölüm — Supertest ile Express Endpoint'lerini Nasıl Test Ederiz?
+# 61. bölüm — Supertest ile Express Endpoint'lerini Nasıl Test Ederiz?
 
-**Kitaptaki bölüm:** `08_Test_Guvenlik_Production/61_Supertest_ile_Express_Endpointlerini_Nasil_Test_Ederiz.md`
+70. bölümün code/movie-api klasöründe npm ci ile kurulum yapın. Örnekler finalde hazırdır. Komut `node --test test/health.test.js`.
 
-Kitaptaki 61. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Dosyalar
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 61. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/test/health.test.js`
+- `code/test/helpers/testApp.js`
