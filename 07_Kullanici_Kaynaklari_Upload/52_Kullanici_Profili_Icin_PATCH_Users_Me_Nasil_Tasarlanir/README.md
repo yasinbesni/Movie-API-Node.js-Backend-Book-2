@@ -1,13 +1,14 @@
-# 52. Bölüm — Kullanıcı Profili İçin `PATCH /users/me` Nasıl Tasarlanır?
+# Ada profilini nasıl günceller?
 
-**Kitaptaki bölüm:** `07_Kullanici_Kaynaklari_Upload/52_Kullanici_Profili_Icin_PATCH_Users_Me_Nasil_Tasarlanir.md`
+51. bölümün sonundaki projede devam edin. Yeni bir paket veya ortam ayarı gerekmiyor. Önce profil adımlarını, ardından e-posta onayını deneyin. Onaydan sonra yeni adresle giriş yapın.
 
-Kitaptaki 52. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Bölüm sonunda değişen dosyalar
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 52. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/src/controllers/users.js`
+- `code/src/db/models/accountToken.js`
+- `code/src/db/models/user.js`
+- `code/src/routers/users.js`
+- `code/src/services/accountEmails.js`
+- `code/src/services/users.js`
+- `code/src/utils/toPublicUser.js`
+- `code/src/validation/users.js`

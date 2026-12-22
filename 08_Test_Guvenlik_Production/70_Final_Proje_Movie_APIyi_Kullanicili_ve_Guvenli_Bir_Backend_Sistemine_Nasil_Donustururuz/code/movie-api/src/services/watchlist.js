@@ -20,6 +20,7 @@ export const addToWatchlist = async (
     movieId,
   });
 };
+
 export const getMyWatchlist = async (
   userId,
   { page = 1, limit = 20 },
@@ -30,15 +31,16 @@ export const getMyWatchlist = async (
 
   const [items, total] = await Promise.all([
     WatchlistItem.find(filter)
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .skip(skip)
       .limit(limit)
-      .populate("movieId"),
+      .populate("movieId", "title releaseYear"),
     WatchlistItem.countDocuments(filter),
   ]);
 
   return { items, total };
 };
+
 export const removeFromWatchlist = async (
   userId,
   movieId,

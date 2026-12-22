@@ -26,7 +26,7 @@ export const requestEmailChangeController = async (req, res) => {
 };
 
 export const confirmEmailChangeController = async (req, res) => {
-  await usersService.confirmEmailChange(req.body.token);
+  await usersService.confirmEmailChange(req.user._id, req.body.token);
   clearAuthCookies(res);
   res.status(200).json({
     message: "E-posta adresi değiştirildi. Yeniden giriş yapın.",

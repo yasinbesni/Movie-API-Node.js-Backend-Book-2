@@ -5,24 +5,42 @@ import { RefreshToken } from "../db/models/refreshToken.js";
 import { createOpaqueToken, hashToken } from "../utils/token.js";
 import { verifyPassword } from "../utils/password.js";
 import { sendEmailChangeCode } from "./accountEmails.js";
-const buildProfileUpdate = (payload) => Object.fromEntries(
-  ["name", "bio"].filter(key => Object.hasOwn(payload, key)).map(key => [key, payload[key]]),
-);
+const buildProfileUpdate = (payload) => {
+  const update = {};
+
+  if (payload.name !== undefined) {
+    update.name = payload.name;
+  }
+
+  if (payload.bio !== undefined) {
+    update.bio = payload.bio;
+  }
+
+  return update;
+};
+
 export const updateMyProfile = async (
   userId,
   payload,
 ) => {
   const update = buildProfileUpdate(payload);
 
-  return User.findByIdAndUpdate(
-    userId,
+  const user = await User.findOneAndUpdate(
+    { _id: userId, isActive: { $ne: false } },
     { $set: update },
     {
       returnDocument: "after",
       runValidators: true,
     },
   );
+  if (!user) {
+    const error = new Error("Etkin hesap bulunamadı.");
+    error.status = 401;
+    throw error;
+  }
+  return user;
 };
+
 const emailChangeError = (message, status) => {
   const error = new Error(message);
   error.status = status;
@@ -69,12 +87,14 @@ export const requestEmailChange = async (userId, newEmail, password) => {
     throw error;
   }
 };
-export const confirmEmailChange = async (rawToken) => {
+
+export const confirmEmailChange = async (userId, rawToken) => {
   try {
     await mongoose.connection.transaction(async (session) => {
       const now = new Date();
       const token = await AccountToken.findOneAndUpdate(
         {
+          userId,
           tokenHash: hashToken(rawToken),
           type: "email_change",
           usedAt: null,

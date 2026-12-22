@@ -8,15 +8,13 @@ eğin aynı anda yürütülmesi** ayrı bir sorun yaratabilir. Ada aynı filmi i
 
 ## Kod Sırayla Yazılmış Olsa da İstekler Birbirine Karışabilir
 
-Ada, *Interstellar*'ı listesine eklemek için düğmeye bastı; ağ gecikince aynı işlemi bir daha gönderdi. 54. bölümde aynı kullanıcı–film eşleşmesini korumak için birleşik benzersiz indeks (*compound unique index*) eklemiştik. Peki iki istek neredeyse aynı anda gelirse yazdığımız `if` kontrolü hangi sırayla çalışır?
+Ada, *Interstellar*'ı listesine eklemek için düğmeye bastı; ağ gecikince aynı işlemi bir daha gönderdi. 54. bölümde aynı kullanıcı–film eşleşmesini korumak için bileşik benzersiz indeks (*compound unique index*) eklemiştik. Peki iki istek neredeyse aynı anda gelirse yazdığımız `if` kontrolü hangi sırayla çalışır?
 
 Kod satırlarını sırayla okumamız, sunucudaki isteklerin sırayla tamamlanacağı anlamına gelmez. Bunu somut bir yarış durumu (*race condition*) üzerinden ele alacağız. Benzersiz indeksin çözdüğü problemi de çözmediği problemlerden ayıracağız.
 
-İzleme listesi için kuralımız şu: **Aynı kullanıcı aynı filmi listesine ikinci kez ekleyemesin.** Bunu önce Service içinde “kayıt var mı?” kontrolü yaparak çözmeye çalışalım.
+İzleme listesi için kuralımız şu: **Aynı kullanıcı aynı filmi listesine ikinci kez ekleyemesin.** 
 
-Service:
-
-Bu örnek, `src/services/watchlist.js` içinde kayıt eklemeden önce yapılan kontrolün sınırını gösterir; aynı kontrolü ikinci kez kopyalamayın.
+Aşağıdaki örnek, liste üyeliğini önce sorgulasaydık ne olacağını gösterir. Bu kodu projeye eklemeyin. `src/services/watchlist.js` içindeki `Movie.exists()` filmin katalogda bulunup bulunmadığını denetler. Liste üyeliğinin benzersizliğini ise 54. bölümde eklediğimiz indeks korur.
 
 ```js
 const existing = await WatchlistItem.findOne({

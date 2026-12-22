@@ -18,7 +18,10 @@ const watchlistItemSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-watchlistItemSchema.index({ userId: 1, movieId: 1 }, { unique: true });
+watchlistItemSchema.index(
+  { userId: 1, movieId: 1 },
+  { unique: true },
+);
 
 export const WatchlistItem =
   mongoose.models.WatchlistItem ||

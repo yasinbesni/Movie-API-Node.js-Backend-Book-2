@@ -2,9 +2,6 @@ import mongoose from "mongoose";
 
 const accountTokenSchema = new mongoose.Schema(
   {
-    newEmail: String,
-    emailBeforeChange: String,
-    authVersionAtIssue: Number,
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -16,6 +13,19 @@ const accountTokenSchema = new mongoose.Schema(
       enum: ["email_verify", "password_reset", "email_change"],
       required: true,
       index: true,
+    },
+    emailBeforeChange: {
+      type: String,
+      trim: true,
+      lowercase: true,
+    },
+    newEmail: {
+      type: String,
+      trim: true,
+      lowercase: true,
+    },
+    authVersionAtIssue: {
+      type: Number,
     },
     tokenHash: {
       type: String,
