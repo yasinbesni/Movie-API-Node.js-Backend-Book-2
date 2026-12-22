@@ -1,4 +1,4 @@
-# 15. Bölüm — Cookie (Çerez) Nedir ve Tarayıcı Onu Request'e Nasıl Ekler?
+# 15. Bölüm — Cookie (Çerez) Nedir ve Tarayıcı Onu İsteğe Nasıl Ekler?
 
 **Kitaptaki bölüm:** `03_Session_Tabanli_Authentication/15_Cookie_Nedir_ve_Tarayici_Onu_Requeste_Nasil_Ekler.md`
 

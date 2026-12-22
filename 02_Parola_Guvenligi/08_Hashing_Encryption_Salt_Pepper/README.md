@@ -1,4 +1,4 @@
-# 08. Bölüm — Hashleme (Tek Yönlü Özetleme) ve Şifreleme: Parolayı Nasıl Koruyacağız?
+# 08. Bölüm — Hashleme ve Şifreleme: Parolayı Nasıl Koruyacağız?
 
 **Kitaptaki bölüm:** `02_Parola_Guvenligi/08_Hashing_Encryption_Salt_Pepper.md`
 

@@ -5,7 +5,10 @@ import request from "supertest";
 
 export async function startTestApp(t) {
   const repl = await MongoMemoryReplSet.create({
-    replSet: { count: 1 },
+    replSet: {
+      count: 1,
+      args: process.platform === "win32" ? [] : ["--nounixsocket"],
+    },
     binary: { version: "7.0.14" },
   });
   t.after(async () => {
