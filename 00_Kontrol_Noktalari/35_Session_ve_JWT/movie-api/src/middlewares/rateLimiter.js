@@ -7,8 +7,10 @@ export const apiRateLimiter = rateLimit({
   limit: env.rateLimitLimit,
   standardHeaders: "draft-8",
   legacyHeaders: false,
-  message: {
-    message:
-      "Çok fazla Request gönderdiniz. Lütfen biraz sonra tekrar deneyin.",
+  handler: (req, res) => {
+    return res.status(429).json({
+      message:
+        "Çok fazla Request gönderildi. Lütfen daha sonra tekrar deneyin.",
+    });
   },
 });

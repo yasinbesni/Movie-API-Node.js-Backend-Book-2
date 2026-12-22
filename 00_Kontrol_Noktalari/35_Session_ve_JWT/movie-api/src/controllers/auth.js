@@ -1,8 +1,8 @@
+import { createAccessToken } from "../utils/token.js";
+import { setAuthCookies } from "../utils/authCookies.js";
 import * as authService from "../services/auth.js";
 import { toPublicUser } from "../utils/toPublicUser.js";
 import { isProduction, sessionCookieName } from "../utils/sessionCookie.js";
-import { createAccessToken } from "../utils/token.js";
-import { setAuthCookies, clearAuthCookies } from "../utils/authCookies.js";
 
 export const registerUser = async (req, res) => {
   const user = await authService.registerUser(req.body);
@@ -55,10 +55,20 @@ export const logoutUser = (req, res, next) => {
 
 export const loginUserWithToken = async (req, res) => {
   const user = await authService.loginUser(req.body);
-  const accessToken = createAccessToken(user._id.toString());
-  const refreshToken = await authService.issueRefreshToken(user._id);
+
+  const accessToken = createAccessToken(
+    user._id.toString(),
+  );
+  const refreshToken = await authService.issueRefreshToken(
+    user._id,
+  );
+
   setAuthCookies(res, accessToken, refreshToken);
-  return res.status(200).json({ message: "Giriş başarılı.", data: toPublicUser(user) });
+
+  res.status(200).json({
+    message: "Giriş başarılı.",
+    data: toPublicUser(user),
+  });
 };
 
 export const refreshSession = async (req, res) => {
@@ -68,8 +78,10 @@ export const refreshSession = async (req, res) => {
     error.status = 401;
     throw error;
   }
+
   const { accessToken, refreshToken, user } =
     await authService.rotateRefreshToken(rawToken);
+
   setAuthCookies(res, accessToken, refreshToken);
-  return res.status(200).json({ data: toPublicUser(user) });
+  res.status(200).json({ data: toPublicUser(user) });
 };

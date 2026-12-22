@@ -1,7 +1,5 @@
-# Kontrol noktası — 35. bölüm sonrası Session + JWT
+# 35. bölüm — Oturum ve JWT
 
-**İki oturum yaklaşımı aynı projede birlikte korunur.** `POST /auth/login` session yöntemiyle çalışır, `POST /auth/jwt/login` ise JWT erişim belirteci ve yenileme belirteci verir. `POST /auth/refresh` yenileme sürecini, `GET /users/me` erişim doğrulamasını gösterir.
+Bu klasörde 22. bölümün film kataloğu, kullanıcı kaydı ve oturum işlemleriyle birlikte JWT girişi, yenileme ve profil yolu bulunur. [Projeyi çalıştırın](movie-api/README.md) ve 35. bölümün sonundaki isteklerle kendi uygulamanızı karşılaştırın.
 
-Bu kodda refresh rotation temel MongoDB atomik işlemiyle anlatılmıştır. Yenileme belirteci aileleri için eşzamanlılık, transaction, güvenlik olayı kaydı, bütün çerezlerin silinmesi ve üretim izleme politikaları **ayrıca değerlendirilmelidir**. Bu örneği yalnızca deneme ortamında çalıştırın.
-
-Kullanılan yeni `cookie-parser` ve `jsonwebtoken` paketleri `package.json` içinde mevcuttur; test ortamında `npm install` sonrası çalıştırılabilir.
+Bu aşamada yenileme kaydının kullanıldığını işaretleme ve yeni kaydı oluşturma ayrı veritabanı işlemleridir. Tüm akış henüz tek bir transaction içinde çalışmaz. Örneği ayrı bir test ortamında kullanın.

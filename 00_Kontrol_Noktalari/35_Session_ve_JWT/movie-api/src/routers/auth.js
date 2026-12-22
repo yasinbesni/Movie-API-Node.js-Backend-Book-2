@@ -16,19 +16,24 @@ const router = Router();
 
 router.post(
   "/register",
-  validateBody(registerUserSchema),
+  validateBody(registerUserSchema, { convert: true }),
   registerUser,
 );
 
 router.post(
   "/login",
-  validateBody(loginUserSchema),
+  validateBody(loginUserSchema, { convert: true }),
   loginUser,
 );
 
 router.post("/logout", logoutUser);
 
-router.post("/jwt/login", validateBody(loginUserSchema), loginUserWithToken);
+router.post(
+  "/jwt/login",
+  validateBody(loginUserSchema, { convert: true }),
+  loginUserWithToken,
+);
+
 router.post("/refresh", refreshSession);
 
 export default router;

@@ -1,19 +1,20 @@
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
-  req.log?.error(
-    {
-      err: error,
-    },
-    "Request işlenirken beklenmeyen hata oluştu.",
-  );
+export const errorHandler = (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
 
-  if (res.headersSent) return next(error);
-  if (error.name === "CastError") return res.status(400).json({ message: "Geçersiz kimlik veya alan değeri." });
-  if (error.type === "entity.parse.failed") return res.status(400).json({ message: "Geçersiz JSON." });
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      message: "İstek gövdesi geçerli JSON olmalıdır.",
+    });
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      message: "İstek gövdesi izin verilen boyutu aşıyor.",
+    });
+  }
+
   if (error.code === 11000) {
     return res.status(409).json({
       message: "Bu kayıt zaten mevcut.",
@@ -21,12 +22,16 @@ export const errorHandler = (
   }
 
   if (error.name === "ValidationError") {
-    const errors = Object.values(
-      error.errors,
-    ).map((item) => item.message);
+    const errors = Object.values(error.errors).map((item) => {
+      if (item.name === "CastError") {
+        return `${item.path} alanı için gönderilen değer uygun türde değil.`;
+      }
+
+      return item.message;
+    });
 
     return res.status(400).json({
-      message: "Validation hatası.",
+      message: "Gönderilen bilgiler geçersiz.",
       errors,
     });
   }
@@ -35,8 +40,12 @@ export const errorHandler = (
     return res.status(error.status).json({ message: error.message });
   }
 
+  req.log?.error(
+    { err: error },
+    "Request işlenirken beklenmeyen hata oluştu.",
+  );
+
   return res.status(500).json({
-    message:
-      "Sunucuda beklenmeyen bir hata oluştu.",
+    message: "Sunucuda beklenmeyen bir hata oluştu.",
   });
 };

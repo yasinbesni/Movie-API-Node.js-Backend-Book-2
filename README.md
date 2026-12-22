@@ -6,6 +6,10 @@ Resmî depo: https://github.com/yasinbesni/Movie-API-Node.js-Backend-Book-2
 
 Bu paket kitapla birlikte kullanılır. 01–70 numaralı bölüm klasörleri öğrenme sırasını korur. Çoğu `code/` klasörü yalnız ilgili bölümde değişen dosyaları içerir; bunlar ayrı uygulamalar değildir. Kodları tek bir çalışma kopyasında birleştirin. `kod_ornekleri.md` içindeki tasarım karşılaştırmaları, HTTP örnekleri ve fonksiyon parçaları da bağımsız çalıştırılacak dosyalar değildir.
 
+## 22. bölümden 35. bölüme
+
+22. bölümdeki uygulamayla devam edin. 26. bölümde JWT paketini, 30. bölümde çerez okuyucusunu kurun. Her bölümün `README.md` dosyası hangi dosyaların değiştiğini gösterir. 35. bölümün sonunda [oturum ve JWT örneğiyle](00_Kontrol_Noktalari/35_Session_ve_JWT/movie-api/README.md) karşılaştırın. CSRF ve transaction adımları daha sonraki bölümlere aittir.
+
 ## Tam projeyi çalıştırma
 
 70. bölümün `code/movie-api/` klasörü birleştirilmiş final uygulamasıdır. Terminali burada açın. Örnekleri çalıştırmak için Node.js 24 kullanın.
@@ -22,7 +26,7 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 npm start
 ```
 
-`example.env` örnek ortam ayarlarını içerir. `.env.example` aynı içeriğin önceki kullanım biçimiyle uyumlu kopyasıdır. İkisini birden yüklemeyin; yalnız birini `.env` adıyla kopyalayın. Örnek dosyalar gerçek şifre içermez. Bir bölümde yalnız değişen dosyalar varsa o bölümün `example.env` dosyasını çalışma projenizin `package.json` dosyasının yanında kullanın.
+`example.env` örnek ortam ayarlarını içerir. `.env.example` aynı içeriğin önceki kullanım biçimiyle uyumlu kopyasıdır. İkisini birden yüklemeyin; yalnız birini `.env` adıyla kopyalayın. Örnek dosyalar gerçek şifre içermez. Bölüm değiştirirken mevcut `.env` dosyanızı koruyun. Örnekteki yeni alanları kendi ayarlarınızla tamamlayın.
 
 ## Kontrol
 

@@ -1,13 +1,11 @@
 # 33. Bölüm — Çalınmış Yenileme Belirteci Tekrar Kullanılırsa Ne Yapmalıyız?
 
-**Kitaptaki bölüm:** `04_JWT_Access_Refresh/33_Calinmis_Refresh_Token_Tekrar_Kullanilirsa_Ne_Yapmaliyiz.md`
+Aynı girişe bağlı yenileme kayıtlarının birlikte iptal edilmesini inceleyin.
 
-Kitaptaki 33. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Bu adımda değişen dosyalar
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
+- `code/src/services/auth.js`
 
-Bu klasör, **aynı projede yaptığımız 33. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
+Dosyaları önceki bölümün sonundaki projenizle karşılaştırın. Tam dosyayı kullanırsanız aynı kod parçalarını tekrar eklemeyin.
 
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+Mevcut `.env` dosyanızı koruyun. `code/example.env` bu aşamada kullanılan ayarları gösterir.

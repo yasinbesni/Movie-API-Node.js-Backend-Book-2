@@ -1,15 +1,12 @@
 # 29. Bölüm — Refresh Token'ı Veritabanında Neden Takip Etmek İsteyebiliriz?
 
-**Kitaptaki bölüm:** `04_JWT_Access_Refresh/29_Refresh_Tokeni_Veritabaninda_Neden_Takip_Etmek_Isteyebiliriz.md`
+Yenileme kaydı modelini oluşturun. Kayıt ve giriş fonksiyonlarının yanına `issueRefreshToken` ekleyin.
 
-Kitaptaki 29. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
-
-Bu bölümdeki tam dosya örnekleri:
+## Bu adımda değişen dosyalar
 
 - `code/src/db/models/refreshToken.js`
+- `code/src/services/auth.js`
 
-Bu klasör, **aynı projede yaptığımız 29. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
+Dosyaları önceki bölümün sonundaki projenizle karşılaştırın. Tam dosyayı kullanırsanız aynı kod parçalarını tekrar eklemeyin.
 
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+Mevcut `.env` dosyanızı koruyun. `code/example.env` bu aşamada kullanılan ayarları gösterir.
