@@ -4,6 +4,7 @@ const userSchema = new mongoose.Schema(
   {
     isEmailVerified: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
+    deactivatedAt: { type: Date, default: null },
     authVersion: { type: Number, default: 0 },
     bio: { type: String, trim: true, maxlength: 300, default: "" },
     avatarUrl: { type: String, default: "" },

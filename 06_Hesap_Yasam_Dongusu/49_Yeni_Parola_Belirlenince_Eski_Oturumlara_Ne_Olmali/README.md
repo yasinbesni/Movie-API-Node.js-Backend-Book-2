@@ -1,13 +1,9 @@
-# 49. Bölüm — Yeni Parola Belirlenince Eski Oturumlara Ne Olmalı?
+# Ada yeni parola belirlediğinde eski oturumlara ne olacak?
 
-**Kitaptaki bölüm:** `06_Hesap_Yasam_Dongusu/49_Yeni_Parola_Belirlenince_Eski_Oturumlara_Ne_Olmali.md`
+48. bölümün sonunda ulaştığınız projeyi kullanın. Aşağıdaki dosyalar bu adımın son hâlini gösterir. Mevcut `.env` dosyanızı koruyun. Parola sıfırlama için MongoDB transaction desteği gerekir.
 
-Kitaptaki 49. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
-
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 49. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/src/controllers/auth.js`
+- `code/src/db/models/user.js`
+- `code/src/middlewares/authenticate.js`
+- `code/src/services/auth.js`
+- `code/src/utils/token.js`

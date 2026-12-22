@@ -1,5 +1,5 @@
-import express from "express";
 import { authenticate } from "../middlewares/authenticate.js";
+import express from "express";
 
 import {
   createMovie,
@@ -21,23 +21,10 @@ import {
 const router = express.Router();
 
 router.get("/", getMovies);
-
 router.get("/:movieId", getMovieById);
 
-router.post(
-  "/",
-  authenticate,
-  validateBody(createMovieSchema),
-  createMovie,
-);
-
-router.patch(
-  "/:movieId",
-  authenticate,
-  validateBody(updateMovieSchema),
-  updateMovieById,
-);
-
+router.post("/", authenticate, validateBody(createMovieSchema), createMovie);
+router.patch("/:movieId", authenticate, validateBody(updateMovieSchema), updateMovieById);
 router.delete("/:movieId", authenticate, deleteMovieById);
 
 export default router;

@@ -57,6 +57,9 @@ export const openApiDocument = {
           },
           "403": {
             "description": "Yetki veya CSRF reddi"
+          },
+          "409": {
+            "description": "Aynı ad ve sayısal yılla başka bir film kaydı var."
           }
         },
         "parameters": [
@@ -124,6 +127,9 @@ export const openApiDocument = {
           },
           "403": {
             "description": "Yetki veya CSRF reddi"
+          },
+          "409": {
+            "description": "Aynı ad ve sayısal yılla başka bir film kaydı var."
           }
         },
         "parameters": [

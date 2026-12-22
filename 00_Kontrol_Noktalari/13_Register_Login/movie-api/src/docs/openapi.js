@@ -192,6 +192,9 @@ export const openApiDocument = {
                 }
               }
             }
+          },
+          "409": {
+            "description": "Aynı ad ve sayısal yılla başka bir film kaydı var."
           }
         }
       }
@@ -353,6 +356,9 @@ export const openApiDocument = {
                 }
               }
             }
+          },
+          "409": {
+            "description": "Aynı ad ve sayısal yılla başka bir film kaydı var."
           }
         }
       },

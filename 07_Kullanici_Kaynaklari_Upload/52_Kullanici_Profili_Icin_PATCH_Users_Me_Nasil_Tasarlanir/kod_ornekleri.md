@@ -109,7 +109,7 @@ Bu istekte `name` bulunmuyor. Sunucu Ada'nın adını silmemeli; yalnızca gelen
 
 ## Service: Sadece Güvendiğimiz Alanları Aktaralım
 
-Joi kontrolüne ek olarak, veritabanına yazılacak alanları Service tarafında da açıkça seçiyoruz. Bunun için yeni `src/services/users.js` dosyasında `buildProfileUpdate` yardımcı işlevini tanımlayın. Hemen ardından yazacağımız `updateMyProfile` da **aynı dosyada** bulunacak:
+51. bölümde oluşturduğunuz `src/services/users.js` dosyasındaki `disableAccount` fonksiyonunu koruyun. Aynı dosyada güncellenecek alanları seçmek için `buildProfileUpdate` yardımcı fonksiyonunu ekleyin.
 
 ```js
 const buildProfileUpdate = (payload) => {
@@ -133,7 +133,7 @@ Burada `!== undefined` önemli: Alan **gönderilmediyse** güncellemeye eklemiyo
 
 Bu yaklaşımın iki yararı var. Birincisi, istemci fazladan alan gönderse bile Service bunları veritabanına taşımaz. İkincisi, ileride hangi alanların düzenlenebileceğini değiştirmek istediğimizde kuralların nerede uygulandığını kolayca buluruz. Joi ile Service'deki alan seçimi birbirini tamamlar; biri isteği reddeder, diğeri veritabanına yazılacak veriyi sınırlar.
 
-`updateMyProfile` fonksiyonunu `src/services/users.js` dosyasına, yukarıdaki `buildProfileUpdate` işlevinin yanına ekleyin. Dosyada `User` modeli `../db/models/user.js` yolundan import edilmelidir.
+`updateMyProfile` fonksiyonunu aynı dosyada `buildProfileUpdate` tanımının altına ekleyin. `User` modeli zaten dosyanın başında yer alıyor.
 
 ```js
 export const updateMyProfile = async (
@@ -159,7 +159,7 @@ export const updateMyProfile = async (
 
 ## Controller, Router ve Kullanıcıya Dönen Yanıt
 
-Controller, Service'den güncel kullanıcıyı alır ve yanıtı hazırlar. Bu işlevi mevcut `src/controllers/users.js` dosyasına ekleyin. `usersService` için `../services/users.js`, `toPublicUser` için `../utils/toPublicUser.js` importlarını kullanın:
+`src/controllers/users.js` dosyasına şu fonksiyonu ekleyin. `usersService` ve `toPublicUser` zaten bu dosyada bulunuyor.
 
 ```js
 export const updateCurrentUser = async (req, res) => {
@@ -176,7 +176,7 @@ export const updateCurrentUser = async (req, res) => {
 
 ## Örnek 10
 
-Şimdi mevcut `src/routers/users.js` dosyasına `PATCH /me` yolunu ekleyin. `updateCurrentUser` işlevini Controller’dan, `updateProfileSchema` sözleşmesini `../validation/users.js` dosyasından import edin; mevcut `GET /me` yolunu koruyun:
+`src/routers/users.js` dosyasında mevcut controller listesine `updateCurrentUser` ekleyin. `updateProfileSchema` fonksiyonunu `../validation/users.js`, `validateBody` fonksiyonunu `../middlewares/validateBody.js` dosyasından import edin. Mevcut yolları koruyarak şu yolu ekleyin.
 
 ```js
 router.patch(
@@ -327,7 +327,7 @@ export const sendEmailChangeCode = (to, rawToken) =>
 
 Bu uygulamada ön yüz doğrulama sayfası oluşturmadığımız için e-postada **doğrudan kullanabileceğimiz bir kod** gönderiyoruz. Ada kodu HTTP istemcisindeki onay isteğine yapıştırabilir. Gerçekte var olmayan bir `GET` sayfasını bağlantı diye göstermiyoruz. Kod 32 rastgele bayttan üretildiğinden kısa bir SMS kodu gibi elle tahmin edilemez; kopyalanarak kullanılması beklenir.
 
-Şimdi `src/services/users.js` dosyasındaki profil güncelleme fonksiyonlarını **koruyun** ve aşağıdaki yeni `requestEmailChange` fonksiyonunu ekleyin. Dosyanın import listesine `AccountToken` (`../db/models/accountToken.js`), `createOpaqueToken` ve `hashToken` (`../utils/token.js`), `verifyPassword` (`../utils/password.js`) ve `sendEmailChangeCode` (`./accountEmails.js`) eklenmelidir. `User` modeli zaten bu dosyada kullanılıyor.
+`src/services/users.js` dosyasında mevcut fonksiyonları koruyun. `createOpaqueToken` ve `hashToken` için `../utils/token.js`, `verifyPassword` için `../utils/password.js`, `sendEmailChangeCode` için `./accountEmails.js` dosyasını kullanarak import satırlarını ekleyin. `AccountToken` ve `User` zaten bu dosyada var. Şimdi `requestEmailChange` fonksiyonunu ekleyin.
 
 ```js
 const emailChangeError = (message, status) => {
@@ -403,7 +403,7 @@ Onay başarılı olursa yalnız e-posta adresini değiştirmeyeceğiz. **Eski JW
 
 Burada birbirine bağlı veritabanı yazımları var: Onay kodunu tüketmek, e-posta adresini değiştirmek, güvenlik sayacını artırmak ve eski yenileme haklarını iptal etmek. **Bir adım gerçekleşip diğeri başarısız kalmamalı.** 49. bölümde parola sıfırlarken kullandığımız MongoDB transaction yaklaşımını burada da uygulayacağız. Bu işlem için MongoDB dağıtımının transaction desteklemesi gerekir.
 
-`src/services/users.js` dosyasına şu fonksiyonu da ekleyin. Dosyanın import listesine `mongoose` ve `RefreshToken` (`../db/models/refreshToken.js`) eklenmelidir. `AccountToken` ve `hashToken` az önce eklendiğinden ikinci kez import etmeyin:
+`src/services/users.js` dosyasının sonuna aşağıdaki fonksiyonu ekleyin. `mongoose`, `RefreshToken`, `AccountToken` ve `hashToken` için yeni bir import gerekmiyor.
 
 ```js
 export const confirmEmailChange = async (rawToken) => {
@@ -478,7 +478,7 @@ Bunun bir sınırı var: Aynı anda başka bir cihazda yeni token üreten istekl
 
 ### Controller ve Router bağlantısını tamamlayalım
 
-`src/controllers/users.js` dosyasına iki yeni fonksiyon ekleyin. `usersService` import'u profil güncellemesinde zaten kullanılıyor. `clearAuthCookies` fonksiyonunu ise `../utils/authCookies.js` dosyasından import edin:
+`src/controllers/users.js` dosyasına iki fonksiyon ekleyin. 51. bölümden beri bu dosyada bulunan `usersService` ve `clearAuthCookies` import’larını kullanacağız.
 
 ```js
 export const requestEmailChangeController = async (req, res) => {

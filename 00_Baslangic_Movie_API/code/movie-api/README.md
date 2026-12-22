@@ -26,3 +26,7 @@ npm start
 - `POST /movies` ile film ekleyin. Dönen film kimliğini `:movieId` yerine yazarak `GET /movies/:movieId` ile filmi görüntüleyin, `PATCH /movies/:movieId` ile güncelleyin veya `DELETE /movies/:movieId` ile silin.
 
 Örnek istek gövdelerini `http://localhost:3000/docs` adresinde bulabilirsiniz. Bölümlerdeki değişiklikleri aynı çalışma klasörüne uygulayın.
+
+## Film eklerken
+
+`movies` koleksiyonunda `title` ve `releaseYear` için kısmi benzersiz indeks tanımlıdır. Yılı sayı olan bir filmde aynı ad ve yıl ikilisini tekrar gönderirseniz `409 Conflict` alırsınız. Yıl alanı gönderilmeyen kayıtlar bu indeksin dışındadır. Eski veritabanınızda yinelenen kayıtlar veya farklı bir indeks varsa denemeye ayrı bir veritabanında başlayın. MongoDB Compass’ta **Indexes** sekmesinden tanımı kontrol edin.

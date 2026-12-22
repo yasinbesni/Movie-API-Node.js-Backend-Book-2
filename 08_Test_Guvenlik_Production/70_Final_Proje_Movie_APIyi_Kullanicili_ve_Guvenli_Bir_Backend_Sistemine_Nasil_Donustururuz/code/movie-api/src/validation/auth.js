@@ -12,11 +12,11 @@ export const loginUserSchema = Joi.object({
 });
 export const verifyEmailSchema = Joi.object({
   token: Joi.string().trim().required(),
-});
+}).required();
 export const forgotPasswordSchema = Joi.object({
   email: Joi.string().trim().lowercase().email().required(),
-});
+}).required();
 export const resetPasswordSchema = Joi.object({
   token: Joi.string().trim().required(),
   password: Joi.string().min(15).max(128).required(),
-});
+}).required();

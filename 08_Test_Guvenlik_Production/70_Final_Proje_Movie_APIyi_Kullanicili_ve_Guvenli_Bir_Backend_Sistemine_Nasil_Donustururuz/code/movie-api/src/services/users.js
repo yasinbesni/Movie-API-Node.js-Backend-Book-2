@@ -132,10 +132,32 @@ export const confirmEmailChange = async (rawToken) => {
 
 export const disableAccount = async (userId) => {
   await mongoose.connection.transaction(async (session) => {
-    await User.updateOne({ _id: userId }, { $set: { isActive: false }, $inc: { authVersion: 1 } }, { session });
-    await RefreshToken.updateMany({ userId, revokedAt: null }, { $set: { revokedAt: new Date() } }, { session });
+    const now = new Date();
+    const result = await User.updateOne(
+      { _id: userId, isActive: { $ne: false } },
+      {
+        $set: { isActive: false, deactivatedAt: now },
+        $inc: { authVersion: 1 },
+      },
+      { session },
+    );
+    if (!result.matchedCount) {
+      const error = new Error("Etkin hesap bulunamadı.");
+      error.status = 401;
+      throw error;
+    }
+    await RefreshToken.updateMany(
+      { userId, revokedAt: null },
+      { $set: { revokedAt: now } },
+      { session },
+    );
+    await AccountToken.updateMany(
+      { userId, usedAt: null },
+      { $set: { usedAt: now } },
+      { session },
+    );
   });
- await writeAuditEvent({ action: "ACCOUNT_DISABLED", actorId: userId, targetId: userId, outcome: "success" });
+  await writeAuditEvent({ action: "ACCOUNT_DISABLED", actorId: userId, targetId: userId, outcome: "success" });
 };
 
 import { writeAuditEvent } from "./audit.js";

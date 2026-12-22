@@ -36,7 +36,7 @@ Depo kökünde `node tools/dogrula.mjs`, bölüm sayısını, JavaScript sözdiz
 
 İlk bölüm için `00_Baslangic_Movie_API/code/movie-api/` klasörünü kullanın. Film kataloğu hazırdır. Kullanıcı kaydı ve oturum açma özelliklerini ilerleyen bölümlerde ekleyeceksiniz.
 
-`00_Kontrol_Noktalari/` içindeki 13, 22, 35 ve 43 sürümleri yalnız o aşamaya kadar işlenen konuları içerir. Sonraki bölümlerin güvenlik özellikleri için 70. bölüm finalini kullanın. Her tam projenin kendi `package.json`, `package-lock.json` ve `example.env` dosyası vardır.
+`00_Kontrol_Noktalari/` içindeki 13, 22, 35, 43, 46 ve 51 sürümleri yalnız o aşamaya kadar işlenen konuları içerir. Sonraki bölümlerin güvenlik özellikleri için 70. bölüm finalini kullanın. Her tam projenin kendi `package.json`, `package-lock.json` ve `example.env` dosyası vardır.
 
 Final uygulamada önce `GET /auth/csrf` çağrısıyla çerez ve `csrfToken` alın. Veri değiştiren isteklerde aynı istemcinin çerezleriyle birlikte `X-CSRF-Token` başlığı gönderilir. Tarayıcıda `credentials: "include"` kullanın. Oturum girişi `/auth/login`, JWT girişi `/auth/jwt/login` yolundadır.
 

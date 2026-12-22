@@ -1,15 +1,13 @@
-# 46. Bölüm — E-posta Doğrulama Bağlantısı Neden Süreli ve Tek Kullanımlık Olmalı?
+# 46. bölüm — E-posta doğrulama bağlantısı neden süreli ve tek kullanımlık olmalı?
 
-**Kitaptaki bölüm:** `06_Hesap_Yasam_Dongusu/46_Dogrulama_Linki_Neden_Sureli_ve_Tek_Kullanimlik_Olmalidir.md`
+45. bölümün sonunda kaldığınız projede devam edin. Mevcut `.env` dosyanızı koruyun. Bu adımda yeni ortam değişkeni veya paket yok.
 
-Kitaptaki 46. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+## Bölüm sonundaki dosyalar
 
-Bu bölümdeki tam dosya örnekleri:
-
+- `code/scripts/check-email.js`
+- `code/src/controllers/auth.js`
+- `code/src/routers/auth.js`
 - `code/src/services/accountTokens.js`
+- `code/src/validation/auth.js`
 
-Bu klasör, **aynı projede yaptığımız 46. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+`scripts/check-email.js` yalnızca geliştirme ortamında çalıştırılır. Tam proje `00_Kontrol_Noktalari/46_Eposta_Dogrulama/movie-api` klasöründedir.

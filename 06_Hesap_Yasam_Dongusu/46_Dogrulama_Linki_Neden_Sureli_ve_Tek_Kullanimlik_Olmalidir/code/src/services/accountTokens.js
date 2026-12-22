@@ -1,3 +1,4 @@
+import { User } from "../db/models/user.js";
 import { AccountToken } from "../db/models/accountToken.js";
 import {
   createOpaqueToken,
@@ -21,4 +22,33 @@ export const issueEmailVerificationToken = async (userId) => {
   });
 
   return rawToken;
+};
+
+export const verifyEmailToken = async (rawToken) => {
+  const token = await AccountToken.findOneAndUpdate(
+    {
+      tokenHash: hashToken(rawToken),
+      type: "email_verify",
+      usedAt: null,
+      expiresAt: { $gt: new Date() },
+    },
+    { $set: { usedAt: new Date() } },
+    { returnDocument: "before" },
+  );
+
+  if (!token) {
+    const error = new Error("Doğrulama bağlantısı geçersiz veya süresi dolmuş.");
+    error.status = 400;
+    throw error;
+  }
+
+  const user = await User.findByIdAndUpdate(token.userId, {
+    $set: { isEmailVerified: true },
+  });
+
+  if (!user) {
+    const error = new Error("Doğrulama bağlantısı geçersiz veya süresi dolmuş.");
+    error.status = 400;
+    throw error;
+  }
 };

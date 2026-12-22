@@ -1,73 +1,47 @@
-# Movie API
+# Movie API — 43. bölüm
 
-Node.js, Express, MongoDB ve Mongoose ile geliştirilen REST API projesi.
+Bu klasörden başlıyorsanız Node.js 24 kullanın. Terminali `package.json` dosyasının yanında açın.
 
-## Kullanılan Teknolojiler
-
-- Node.js
-- Express
-- MongoDB / Mongoose
-- Joi
-- CORS
-- Helmet
-- express-rate-limit
-- Pino / pino-http
-- OpenAPI / Swagger UI
-
-## Kurulum
+1. `npm ci` ile kilit dosyasındaki bağımlılıkları kurun.
+2. `example.env` dosyasını `.env` adıyla kopyalayın. `MONGODB_URL` için ayrı bir deneme veritabanı seçin.
+3. Aşağıdaki komutu iki kez çalıştırın. İlk çıktıyı `SESSION_SECRET`, ikincisini `JWT_ACCESS_SECRET` için kullanın. Bu değerleri paylaşmayın.
 
 ```bash
-npm install
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
 ```
 
-`example.env` dosyasını referans alarak kendi `.env` dosyanızı oluşturun.
+4. `npm start` ile uygulamayı başlatın. Varsayılan adres `http://localhost:3000` olur. `GET /health` ile bağlantıyı kontrol edin.
 
-Gerekli ayarlar:
+Mevcut projenizde ilerliyorsanız ortam ayarlarınızı koruyun. Örnek dosyayı kişisel ayarlarınızın üzerine kopyalamayın.
 
-```env
-MONGODB_URL=...
-PORT=3000
-CORS_ORIGIN=http://localhost:5173
-RATE_LIMIT_WINDOW_MS=60000
-RATE_LIMIT_LIMIT=100
-LOG_LEVEL=info
-```
+## İstekleri deneyin
 
-## Çalıştırma
+Yeni bir hesap için `POST /auth/register` isteğinde `name`, `email` ve `password` alanlarını kullanın. Giriş isteklerinde yalnızca `email` ve `password` gönderin.
 
-```bash
-npm start
-```
+| Yol | İşlev |
+| --- | --- |
+| `POST /auth/login` | Sunucuda oturum açar. |
+| `POST /auth/logout` | Mevcut sunucu oturumunu sonlandırır. JWT çerezlerini etkilemez. |
+| `POST /auth/jwt/login` | Erişim ve yenileme çerezlerini ayarlar. |
+| `POST /auth/refresh` | Yenileme çerezini kullanır ve iki çerezi yeniden ayarlar. |
+| `GET /users/me` | Geçerli erişim çereziyle giriş yapan kullanıcının profilini döndürür. |
 
-## Temel Endpoint'ler
+## Rol ve sahiplik
 
-```text
-GET    /movies
-GET    /movies/:movieId
-POST   /movies
-PATCH  /movies/:movieId
-DELETE /movies/:movieId
-```
+`POST /auth/jwt/login` ile giriş yapın. Oturum çerezi tek başına korumalı yollara erişim sağlamaz. Ayrı test hesaplarını 38. bölümdeki gibi hazırlayın.
 
-Operasyonel ve dokümantasyon endpoint'leri:
+| Yol | Kim kullanabilir? |
+| --- | --- |
+| `GET /movies` ve `GET /movies/:movieId` | Herkes |
+| `GET /admin/access-check` | Yönetici rolü olan kullanıcı |
+| `POST /movies` | Geçerli erişim çerezi olan kullanıcı |
+| `PATCH /movies/:movieId` ve `DELETE /movies/:movieId` | Yalnızca kaydı ekleyen kullanıcı |
+| `GET /users/me/movies` | Giriş yapan kullanıcı kendi eklediği filmleri görür |
 
-```text
-GET /health
-GET /docs
-```
+`/docs` sayfası film işlemlerini gösterir. Yeni film eklerken yalnızca film bilgilerini gönderin. `owner` alanını sunucu belirler. Sahibi belirtilmemiş eski kayıtlar ortak katalogda kalır. Bu kayıtları başka bir hesaba atamayın.
 
-## API Documentation
+35. bölümden beri kullandığınız ortam değişkenleri yeterlidir. 43. bölümdeki sayfalama örneğini tamamladıktan sonra aynı uygulamayla 44. bölüme devam edin.
 
-Server çalışırken Swagger UI:
+## Film eklerken
 
-```text
-http://localhost:3000/docs
-```
-
-## Postman Tests
-
-67. bölümde oluşturulan Movie API Collection'ını `Local` veya `Production` Environment ile çalıştırabilirsiniz.
-
-## Live URL
-
-Deployment sonrasında canlı URL'nizi buraya ekleyin.
+`movies` koleksiyonunda `title` ve `releaseYear` için kısmi benzersiz indeks tanımlıdır. Yılı sayı olan bir filmde aynı ad ve yıl ikilisini tekrar gönderirseniz `409 Conflict` alırsınız. Yıl alanı gönderilmeyen kayıtlar bu indeksin dışındadır. Eski veritabanınızda yinelenen kayıtlar veya farklı bir indeks varsa denemeye ayrı bir veritabanında başlayın. MongoDB Compass’ta **Indexes** sekmesinden tanımı kontrol edin.

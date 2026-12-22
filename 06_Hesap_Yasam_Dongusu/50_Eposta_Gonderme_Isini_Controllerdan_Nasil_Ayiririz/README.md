@@ -1,16 +1,19 @@
-# 50. Bölüm — E-posta Gönderimini Controller'dan Nasıl Ayırırız?
+# E-posta gönderimini nasıl yöneteceğiz?
 
-**Kitaptaki bölüm:** `06_Hesap_Yasam_Dongusu/50_Eposta_Gonderme_Isini_Controllerdan_Nasil_Ayiririz.md`
+49. bölümün sonunda ulaştığınız projeyi kullanın. Aşağıdaki dosyalar bu adımın son hâlini gösterir. Mevcut `.env` dosyanızı koruyun. Önce kitaptaki Nodemailer kurulumunu yapın ve ortam ayarlarını ekleyin. SMTP örnek değerlerini kendi deneme ayarlarınızla değiştirin.
 
-Kitaptaki 50. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
-
-Bu bölümdeki tam dosya örnekleri:
-
+- `code/package-lock.json`
+- `code/package.json`
+- `code/src/config/env.js`
+- `code/src/controllers/auth.js`
+- `code/src/controllers/support.js`
+- `code/src/middlewares/supportRateLimit.js`
+- `code/src/routers/auth.js`
+- `code/src/routers/support.js`
+- `code/src/server.js`
+- `code/src/services/accountEmails.js`
+- `code/src/services/auth.js`
 - `code/src/services/email.js`
+- `code/src/services/support.js`
 - `code/src/utils/accountEmails.js`
-
-Bu klasör, **aynı projede yaptığımız 50. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/src/validation/support.js`

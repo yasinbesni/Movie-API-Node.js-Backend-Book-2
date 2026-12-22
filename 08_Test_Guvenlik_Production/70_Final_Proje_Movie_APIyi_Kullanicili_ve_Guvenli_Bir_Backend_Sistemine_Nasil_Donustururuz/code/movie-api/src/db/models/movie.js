@@ -52,6 +52,9 @@ movieSchema.index(
   },
   {
     unique: true,
+    partialFilterExpression: {
+      releaseYear: { $type: "number" },
+    },
   },
 );
 

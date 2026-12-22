@@ -1,13 +1,15 @@
 # 42. Bölüm — Movie Kaynaklarına Sahiplik (`owner`) Alanı Nasıl Eklenir?
 
-**Kitaptaki bölüm:** `05_Authentication_Authorization/42_Movie_Kaynaklarina_Owner_Alani_Nasil_Eklenir.md`
+Film ekleme, güncelleme ve silme işlemlerini Service katmanına taşıyın. Film yazma yollarını JWT ile koruyun. Eski kayıtlara otomatik sahip atamayın.
 
-Kitaptaki 42. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+Bu bölümde yeni ortam değişkeni yok. Mevcut `.env` dosyanızı koruyun. `code/example.env` dosyasını ayarları karşılaştırmak için kullanabilirsiniz.
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
+## Değişen dosyalar
 
-Bu klasör, **aynı projede yaptığımız 42. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
+- `code/src/controllers/movies.js`
+- `code/src/db/models/movie.js`
+- `code/src/docs/openapi.js`
+- `code/src/routers/movies.js`
+- `code/src/services/movies.js`
 
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+Bu dosyaları önceki bölümün çalışma projesindeki karşılıklarıyla karşılaştırın. Tam dosyayı aldıysanız kitaptaki parçaları tekrar eklemeyin.

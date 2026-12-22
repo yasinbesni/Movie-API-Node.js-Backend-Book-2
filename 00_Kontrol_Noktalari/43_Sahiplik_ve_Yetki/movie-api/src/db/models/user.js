@@ -2,7 +2,6 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    role: { type: String, enum: ["user", "admin"], default: "user" },
     name: {
       type: String,
       required: true,
@@ -16,6 +15,11 @@ const userSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
       unique: true,
+    },
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
     },
     passwordHash: {
       type: String,

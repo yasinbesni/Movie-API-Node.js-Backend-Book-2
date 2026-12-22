@@ -1,13 +1,11 @@
-# 51. Bölüm — Hesap Silme ve Hesap Devre Dışı Bırakma Aynı Şey midir?
+# Hesabı devre dışı bırakınca Ada’nın filmleri ne olur?
 
-**Kitaptaki bölüm:** `06_Hesap_Yasam_Dongusu/51_Hesap_Silme_ve_Hesap_Devre_Disi_Birakma_Ayni_Sey_midir.md`
+50. bölümün sonunda ulaştığınız projeyi kullanın. Aşağıdaki dosyalar bu adımın son hâlini gösterir. Mevcut `.env` dosyanızı koruyun. Tam proje `00_Kontrol_Noktalari/51_Hesap_Yasam_Dongusu/movie-api` klasöründe. Hesap kapatma denemesinde ayrı bir test hesabı kullanın.
 
-Kitaptaki 51. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
-
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
-
-Bu klasör, **aynı projede yaptığımız 51. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
-
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+- `code/src/controllers/users.js`
+- `code/src/db/models/user.js`
+- `code/src/middlewares/authenticate.js`
+- `code/src/routers/users.js`
+- `code/src/services/accountTokens.js`
+- `code/src/services/auth.js`
+- `code/src/services/users.js`

@@ -123,15 +123,19 @@ export const resetPassword = async (rawToken, password) => {
       throw error;
     }
 
-    const user = await User.findByIdAndUpdate(
-      token.userId,
+    const user = await User.findOneAndUpdate(
+      { _id: token.userId, isActive: { $ne: false } },
       {
         $set: { passwordHash },
         $inc: { authVersion: 1 },
       },
       { returnDocument: "after", session },
     );
-    if (!user) throw new Error("Kullanıcı kaydı bulunamadı.");
+    if (!user) {
+      const error = new Error("Bağlantı geçersiz veya süresi dolmuş.");
+      error.status = 400;
+      throw error;
+    }
 
     await RefreshToken.updateMany(
       { userId: token.userId, revokedAt: null },
@@ -144,7 +148,7 @@ export const requestPasswordReset = async (email) => {
   const user = await User.findOne({
     email,
     isEmailVerified: true,
-    isActive: true,
+    isActive: { $ne: false },
   });
   if (!user) return;
 

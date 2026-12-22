@@ -31,8 +31,6 @@ export const verifyAccessToken = (token) => {
   return payload;
 };
 
-
-
 export const createRefreshToken = () =>
   randomBytes(48).toString("base64url");
 

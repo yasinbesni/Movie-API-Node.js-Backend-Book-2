@@ -1,13 +1,13 @@
 # 43. Bölüm — Kullanıcı Kapsamı (User Scope) ile Listeleme Sorgularını Nasıl Sınırlandırırız?
 
-**Kitaptaki bölüm:** `05_Authentication_Authorization/43_User_Scope_ile_Listeleme_Sorgulari_Nasil_Sinirlandirilir.md`
+Kullanıcının kendi filmlerini listelemek için hem sorguda hem sayımda aynı sahiplik filtresini kullanın.
 
-Kitaptaki 43. bölümü okuyup değişiklikleri kendi Movie API çalışma kopyanıza uygulayın. Kod ve HTTP örneklerini `kod_ornekleri.md` dosyasından karşılaştırabilirsiniz.
+Bu bölümde yeni ortam değişkeni yok. Mevcut `.env` dosyanızı koruyun. `code/example.env` dosyasını ayarları karşılaştırmak için kullanabilirsiniz.
 
-Bu bölüm için bağımsız bir tam dosya örneği yok. Gerekli açıklamalar ve varsa eklenecek parçalar `kod_ornekleri.md` içinde.
+## Değişen dosyalar
 
-Bu klasör, **aynı projede yaptığımız 43. adımı** gösterir. Uygulamanın bütünü veya baştan kurulacak farklı bir proje değildir. Başlangıç kopyasının nasıl hazırlanacağı kod deposunun ana README dosyasında anlatılıyor.
+- `code/src/controllers/movies.js`
+- `code/src/routers/users.js`
+- `code/src/services/movies.js`
 
-## Ortam ayarları
-
-`code/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+Bu dosyaları önceki bölümün çalışma projesindeki karşılıklarıyla karşılaştırın. Tam dosyayı aldıysanız kitaptaki parçaları tekrar eklemeyin.

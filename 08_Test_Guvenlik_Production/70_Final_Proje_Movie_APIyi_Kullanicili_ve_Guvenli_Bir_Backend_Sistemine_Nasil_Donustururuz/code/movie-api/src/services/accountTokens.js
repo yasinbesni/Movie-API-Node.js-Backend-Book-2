@@ -42,10 +42,18 @@ export const verifyEmailToken = async (rawToken) => {
     throw error;
   }
 
-  await User.findByIdAndUpdate(token.userId, {
-    $set: { isEmailVerified: true },
-  });
+  const user = await User.findOneAndUpdate(
+    { _id: token.userId, isActive: { $ne: false } },
+    { $set: { isEmailVerified: true } },
+  );
+
+  if (!user) {
+    const error = new Error("Doğrulama bağlantısı geçersiz veya süresi dolmuş.");
+    error.status = 400;
+    throw error;
+  }
 };
+
 const RESET_TOKEN_LIFETIME_MS = 20 * 60 * 1000;
 
 export const issuePasswordResetToken = async (userId) => {

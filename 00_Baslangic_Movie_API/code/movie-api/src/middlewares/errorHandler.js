@@ -15,6 +15,12 @@ export const errorHandler = (error, req, res, next) => {
     });
   }
 
+  if (error.code === 11000) {
+    return res.status(409).json({
+      message: "Bu kayıt zaten mevcut.",
+    });
+  }
+
   if (error.name === "ValidationError") {
     const errors = Object.values(error.errors).map((item) => {
       if (item.name === "CastError") {

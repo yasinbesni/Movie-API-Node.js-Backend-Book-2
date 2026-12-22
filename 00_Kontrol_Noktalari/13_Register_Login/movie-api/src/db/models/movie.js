@@ -42,6 +42,19 @@ const movieSchema = new mongoose.Schema(
   },
 );
 
+movieSchema.index(
+  {
+    title: 1,
+    releaseYear: 1,
+  },
+  {
+    unique: true,
+    partialFilterExpression: {
+      releaseYear: { $type: "number" },
+    },
+  },
+);
+
 
 movieSchema.query.forMovieList = function () {
   return this
